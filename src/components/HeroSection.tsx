@@ -6,6 +6,12 @@ import { HeroStats } from "./HeroStats";
 
 const HERO_SLIDES = [
   {
+    id: "filo",
+    label: "Filomuz",
+    src: MEDIA.heroFleetFrontWide,
+    alt: "Kırşehir Deveci Nakliyat logolu TIR, büyük kamyon ve küçük kamyondan oluşan özmal nakliye filosu",
+  },
+  {
     id: "tir-asansor",
     label: "Yükleme",
     src: MEDIA.heroTirLiftWide,

@@ -5,6 +5,7 @@ export const MEDIA = {
   logo: `${GCS_OPT}/logo.webp`,
   logoDark: `${GCS_OPT}/logo-dark.webp`,
   kwdLogo: `${GCS_OPT}/kwd-logo.webp`,
+  heroFleetFrontWide: `${GCS_OPT}/hero-fleet-front-wide.webp`,
   heroTirLiftWide: `${GCS_OPT}/hero-tir-lift-wide.webp`,
   heroTirWide: `${GCS_OPT}/hero-tir-wide.webp`,
   heroWide: `${GCS_OPT}/hero-truck-wide.webp`,
