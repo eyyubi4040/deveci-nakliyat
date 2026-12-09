@@ -3,6 +3,7 @@ const GCS_BASE = "https://storage.googleapis.com/eycodex/deveci-nakliyat/media";
 export const MEDIA = {
   logo: `${GCS_BASE}/logo.png`,
   logoDark: `${GCS_BASE}/logo-dark-v3.png`,
+  kwdLogo: `${GCS_BASE}/kwd-logo.png`,
   heroWide: `${GCS_BASE}/hero-truck-wide.jpg`,
   heroElevatorWide: `${GCS_BASE}/hero-elevator-wide.jpg`,
   fleetHero: `${GCS_BASE}/fleet-hero.jpg`,

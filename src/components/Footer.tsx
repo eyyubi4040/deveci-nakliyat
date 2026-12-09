@@ -135,20 +135,43 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 border-t border-white/10 pt-8 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} Kırşehir Deveci Nakliyat. Tüm hakları saklıdır.</p>
-            <div className="flex items-center gap-5">
-              <Link
-                to="/"
-                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                className="hover:text-white transition-colors"
-              >
-                Ana Sayfa
-              </Link>
-              <Link to="/hizmetler" className="hover:text-white transition-colors">Hizmetler</Link>
-              <Link to="/calismalarimiz" className="hover:text-white transition-colors">Çalışmalarımız</Link>
-              <Link to="/iletisim" className="hover:text-white transition-colors">İletişim</Link>
+          <div className="flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-white/45 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+              <p>© {new Date().getFullYear()} Kırşehir Deveci Nakliyat. Tüm hakları saklıdır.</p>
+              <div className="flex items-center gap-5">
+                <Link
+                  to="/"
+                  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                  className="hover:text-white transition-colors"
+                >
+                  Ana Sayfa
+                </Link>
+                <Link to="/hizmetler" className="hover:text-white transition-colors">Hizmetler</Link>
+                <Link to="/calismalarimiz" className="hover:text-white transition-colors">Çalışmalarımız</Link>
+                <Link to="/iletisim" className="hover:text-white transition-colors">İletişim</Link>
+              </div>
             </div>
+
+            <a
+              href="https://kirsehirwebdesign.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Kırşehir Web Design — Web Tasarım & Dijital Çözümler"
+              aria-label="Tasarım ve Yazılım: Kırşehir Web Design"
+              className="group inline-flex self-start md:self-auto items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 transition-all hover:border-violet-400/40 hover:bg-white/[0.08]"
+            >
+              <span className="font-mono text-[10px] font-medium tracking-wider text-white/55 uppercase group-hover:text-white/85">
+                Tasarım
+              </span>
+              <img
+                src={MEDIA.kwdLogo}
+                alt="Kırşehir Web Design"
+                height={24}
+                loading="lazy"
+                decoding="async"
+                className="h-6 w-auto object-contain opacity-95 transition-opacity group-hover:opacity-100"
+              />
+            </a>
           </div>
         </div>
       </footer>
