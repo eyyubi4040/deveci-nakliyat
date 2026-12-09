@@ -127,7 +127,7 @@ export function WorkPage() {
                       src={photo.src}
                       alt={photo.title}
                       loading="lazy"
-                      className="w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      className="block h-auto w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                     <span className="absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
                       <Expand className="h-4 w-4" />

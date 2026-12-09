@@ -77,13 +77,13 @@ export function VideoReelCard({ reel, onExpand }: VideoReelCardProps) {
       className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#111A15] shadow-2xl shadow-black/40"
     >
       <div
-        className="relative aspect-[9/14] w-full cursor-pointer overflow-hidden bg-[#0D1511]"
+        className="relative aspect-[9/16] w-full cursor-pointer overflow-hidden bg-[#0D1511]"
         onClick={togglePlay}
       >
         <video
           ref={videoRef}
           width={360}
-          height={560}
+          height={640}
           poster={reel.poster}
           src={shouldLoad ? reel.src : undefined}
           muted={isMuted}

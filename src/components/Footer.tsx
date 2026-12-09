@@ -52,16 +52,14 @@ export function Footer() {
           {/* Bottom Grid */}
           <div className="grid grid-cols-1 gap-10 py-12 md:grid-cols-12">
             <div className="md:col-span-5 space-y-5">
-              <div className="inline-flex rounded-2xl bg-white px-5 py-3 shadow-lg shadow-black/25">
-                <img
-                  src={MEDIA.logo}
-                  alt="Kırşehir Deveci Nakliyat"
-                  loading="lazy"
-                  width={210}
-                  height={70}
-                  className="h-14 w-auto object-contain"
-                />
-              </div>
+              <img
+                src={MEDIA.logoDark}
+                alt="Kırşehir Deveci Nakliyat"
+                loading="lazy"
+                width={228}
+                height={76}
+                className="h-14 sm:h-16 w-auto object-contain"
+              />
               <p className="max-w-sm text-sm leading-relaxed text-white/65">
                 Kırşehir merkezli kendi özmal kapalı kasa araçlarımız ve deneyimli ekibimizle evden
                 eve, asansörlü, ofis ve ilden ile taşımacılık hizmeti sunuyoruz.

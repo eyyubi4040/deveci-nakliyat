@@ -50,22 +50,18 @@ export function Navbar() {
               : "border-black/10 bg-white/95 text-[#0E1612] backdrop-blur-xl shadow-lg shadow-black/5"
           }`}
         >
-          {/* Logo */}
+          {/* Logo (Native dark/light transparent PNG — zero box behind it!) */}
           <Link
             to="/"
             aria-label="Kırşehir Deveci Nakliyat Ana Sayfa"
-            className={`flex items-center rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16A34A] ${
-              useDarkSurface
-                ? "bg-white px-3.5 py-1.5 sm:px-5 sm:py-2 shadow-md shadow-black/25"
-                : "px-1 py-1"
-            }`}
+            className="flex items-center py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16A34A] rounded-xl"
           >
             <img
-              src={MEDIA.logo}
+              src={useDarkSurface ? MEDIA.logoDark : MEDIA.logo}
               alt="Kırşehir Deveci Nakliyat Logo"
-              width={210}
-              height={70}
-              className="h-10 sm:h-12 md:h-[52px] w-auto object-contain"
+              width={216}
+              height={72}
+              className="h-11 sm:h-[52px] md:h-14 w-auto object-contain transition-opacity duration-200"
             />
           </Link>
 

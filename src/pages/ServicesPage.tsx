@@ -66,83 +66,148 @@ export function ServicesPage() {
           ))}
         </div>
 
-        {/* Services Editorial Bands (No repetitive boxy split cards — full-width editorial banners!) */}
+        {/* Services Editorial Bands — Exact Natural Photo Aspect Ratios (Zero Cropping!) */}
         <div className="mt-14 space-y-10">
-          {SERVICES.map((service, idx) => (
-            <motion.article
-              key={service.id}
-              id={service.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.45, delay: idx * 0.05 }}
-              className="scroll-mt-28 overflow-hidden rounded-[2rem] border border-black/10 bg-white shadow-sm"
-            >
-              {/* Top Panoramic Banner Image */}
-              <div className="relative h-64 sm:h-80 w-full overflow-hidden bg-[#0A100D]">
-                <img
-                  src={service.image}
-                  alt={service.imageAlt}
-                  loading={idx === 0 ? undefined : "lazy"}
-                  fetchPriority={idx === 0 ? "high" : undefined}
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A100D]/85 via-[#0A100D]/20 to-transparent" />
-                <div className="absolute inset-x-6 bottom-6 flex flex-wrap items-end justify-between gap-4 text-white sm:inset-x-10">
-                  <div>
-                    <span className="font-mono text-xs font-semibold tracking-widest text-[#22C55E]">
-                      HİZMET {service.number} • {service.badge.toUpperCase()}
-                    </span>
-                    <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-4xl">
-                      {service.title}
-                    </h2>
+          {SERVICES.map((service, idx) => {
+            const isLandscape = service.imageOrientation === "landscape";
+            return (
+              <motion.article
+                key={service.id}
+                id={service.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.45, delay: idx * 0.05 }}
+                className="scroll-mt-28 overflow-hidden rounded-[2rem] border border-black/10 bg-white shadow-sm"
+              >
+                {isLandscape ? (
+                  <>
+                    {/* Exact 16:9 Uncropped Full-Truck Showcase */}
+                    <div className="w-full overflow-hidden bg-[#0A100D]">
+                      <img
+                        src={service.image}
+                        alt={service.imageAlt}
+                        loading={idx === 0 ? undefined : "lazy"}
+                        fetchPriority={idx === 0 ? "high" : undefined}
+                        className="mx-auto block aspect-[16/9] max-h-[540px] w-full object-contain bg-[#0A100D]"
+                      />
+                    </div>
+                    <div className="grid grid-cols-1 gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
+                      <div className="lg:col-span-7 space-y-4">
+                        <span className="font-mono text-xs font-semibold tracking-widest text-[#15803D]">
+                          HİZMET {service.number} • {service.badge.toUpperCase()}
+                        </span>
+                        <h2 className="text-2xl font-extrabold tracking-tight text-[#0E1612] sm:text-4xl">
+                          {service.title}
+                        </h2>
+                        <p className="text-lg font-bold text-[#0E1612]/90">{service.tagline}</p>
+                        <p className="text-sm leading-relaxed text-[#0E1612]/75 sm:text-base">
+                          {service.description}
+                        </p>
+                      </div>
+
+                      <div className="lg:col-span-5 space-y-6 rounded-2xl bg-[#F6F7F4] p-6">
+                        <ul className="space-y-3">
+                          {service.highlights.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-2.5 text-sm font-medium text-[#0E1612]"
+                            >
+                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className="flex flex-wrap gap-2.5 pt-2">
+                          <a
+                            href={buildWhatsAppUrl(
+                              `Merhaba Deveci Nakliyat, ${service.title} hizmeti için fiyat teklifi almak istiyorum.`
+                            )}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 text-sm font-bold text-white transition-colors hover:bg-[#15803D]"
+                          >
+                            <WhatsAppIcon className="h-[18px] w-[18px]" />
+                            <span>WhatsApp Teklif</span>
+                          </a>
+                          <a
+                            href={CONTACT.phoneTel}
+                            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-black/15 bg-white px-4 text-sm font-bold text-[#0E1612] hover:bg-black/5"
+                          >
+                            <Phone className="h-4 w-4 text-[#16A34A]" />
+                            <span>Ara</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  /* Exact 3:4 Portrait Layout for Vertical Packing Photos (Zero Clipping!) */
+                  <div className="grid grid-cols-1 lg:grid-cols-12">
+                    <div className="flex items-center justify-center bg-[#0A100D] lg:col-span-5">
+                      <img
+                        src={service.image}
+                        alt={service.imageAlt}
+                        loading={idx === 0 ? undefined : "lazy"}
+                        fetchPriority={idx === 0 ? "high" : undefined}
+                        className="aspect-[3/4] max-h-[540px] w-full object-contain bg-[#0A100D]"
+                      />
+                    </div>
+                    <div className="flex flex-col justify-between gap-6 p-6 sm:p-10 lg:col-span-7">
+                      <div className="space-y-4">
+                        <span className="font-mono text-xs font-semibold tracking-widest text-[#15803D]">
+                          HİZMET {service.number} • {service.badge.toUpperCase()}
+                        </span>
+                        <h2 className="text-2xl font-extrabold tracking-tight text-[#0E1612] sm:text-4xl">
+                          {service.title}
+                        </h2>
+                        <p className="text-lg font-bold text-[#0E1612]/90">{service.tagline}</p>
+                        <p className="text-sm leading-relaxed text-[#0E1612]/75 sm:text-base">
+                          {service.description}
+                        </p>
+                      </div>
+
+                      <div className="space-y-6 rounded-2xl bg-[#F6F7F4] p-6">
+                        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                          {service.highlights.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-2.5 text-sm font-medium text-[#0E1612]"
+                            >
+                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className="flex flex-wrap gap-2.5 pt-1">
+                          <a
+                            href={buildWhatsAppUrl(
+                              `Merhaba Deveci Nakliyat, ${service.title} hizmeti için fiyat teklifi almak istiyorum.`
+                            )}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-5 text-sm font-bold text-white transition-colors hover:bg-[#15803D]"
+                          >
+                            <WhatsAppIcon className="h-[18px] w-[18px]" />
+                            <span>WhatsApp Teklif</span>
+                          </a>
+                          <a
+                            href={CONTACT.phoneTel}
+                            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-black/15 bg-white px-5 text-sm font-bold text-[#0E1612] hover:bg-black/5"
+                          >
+                            <Phone className="h-4 w-4 text-[#16A34A]" />
+                            <span>Ara</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-
-              {/* Content Body */}
-              <div className="grid grid-cols-1 gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
-                <div className="lg:col-span-7 space-y-4">
-                  <p className="text-lg font-bold text-[#0E1612]">{service.tagline}</p>
-                  <p className="text-sm leading-relaxed text-[#0E1612]/75 sm:text-base">
-                    {service.description}
-                  </p>
-                </div>
-
-                <div className="lg:col-span-5 space-y-6 rounded-2xl bg-[#F6F7F4] p-6">
-                  <ul className="space-y-3">
-                    {service.highlights.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm font-medium text-[#0E1612]">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="flex flex-wrap gap-2.5 pt-2">
-                    <a
-                      href={buildWhatsAppUrl(
-                        `Merhaba Deveci Nakliyat, ${service.title} hizmeti için fiyat teklifi almak istiyorum.`
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 text-sm font-bold text-white transition-colors hover:bg-[#15803D]"
-                    >
-                      <WhatsAppIcon className="h-[18px] w-[18px]" />
-                      <span>WhatsApp Teklif</span>
-                    </a>
-                    <a
-                      href={CONTACT.phoneTel}
-                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-black/15 bg-white px-4 text-sm font-bold text-[#0E1612] hover:bg-black/5"
-                    >
-                      <Phone className="h-4 w-4 text-[#16A34A]" />
-                      <span>Ara</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </motion.article>
-          ))}
+                )}
+              </motion.article>
+            );
+          })}
         </div>
 
         {/* Standard Included Band */}

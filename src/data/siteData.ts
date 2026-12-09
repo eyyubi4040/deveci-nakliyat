@@ -2,6 +2,7 @@ const GCS_BASE = "https://storage.googleapis.com/eycodex/deveci-nakliyat/media";
 
 export const MEDIA = {
   logo: `${GCS_BASE}/logo.png`,
+  logoDark: `${GCS_BASE}/logo-dark.png`,
   fleetHero: `${GCS_BASE}/fleet-hero.jpg`,
   fleetClean: `${GCS_BASE}/fleet-clean.jpg`,
   fleetRear: `${GCS_BASE}/fleet-rear-40.jpg`,
@@ -43,6 +44,7 @@ export interface ServiceItem {
   highlights: string[];
   image: string;
   imageAlt: string;
+  imageOrientation: "landscape" | "portrait";
   badge: string;
 }
 
@@ -63,6 +65,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     image: MEDIA.packingLivingroom,
     imageAlt: "Kırşehir Deveci Nakliyat evden eve taşımacılıkta 3 kat sarılmış salon takımı",
+    imageOrientation: "portrait",
     badge: "Kırşehir İçi Aynı Gün",
   },
   {
@@ -81,6 +84,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     image: MEDIA.fleetClean,
     imageAlt: "Kırşehir Deveci Nakliyat şehirler arası kapalı kasa nakliye kamyonu",
+    imageOrientation: "landscape",
     badge: "81 İl Sigortalı",
   },
   {
@@ -99,6 +103,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     image: MEDIA.fleetHero,
     imageAlt: "Kırşehir Deveci Nakliyat asansörlü evden eve nakliye aracı",
+    imageOrientation: "landscape",
     badge: "Yüksek Kat Çözümü",
   },
   {
@@ -117,6 +122,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     image: MEDIA.packingCabinet,
     imageAlt: "Kırşehir Deveci Nakliyat ofis ve dolap ambalajlama çalışması",
+    imageOrientation: "portrait",
     badge: "Sıfır İş Kaybı",
   },
 ];
@@ -145,7 +151,7 @@ export const VIDEO_REELS: VideoReelItem[] = [
     subtitle: "Cam tablolar ve hassas mobilyalar köşe korumalı olarak hazırlanır.",
     tag: "Evden Eve",
     src: MEDIA.videoSalon,
-    poster: MEDIA.packingRedDetail,
+    poster: MEDIA.packingCabinet,
   },
   {
     id: "room-tour",
@@ -153,7 +159,7 @@ export const VIDEO_REELS: VideoReelItem[] = [
     subtitle: "Yükleme öncesi tüm mobilyalar eksiksiz sarılarak kontrol edilir.",
     tag: "Saha Gerçekliği",
     src: MEDIA.videoRoom,
-    poster: MEDIA.packingBlue,
+    poster: MEDIA.loadingTruck1,
   },
 ];
 

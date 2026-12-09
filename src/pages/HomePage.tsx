@@ -45,9 +45,9 @@ const CRAFT_PHOTOS = [
     caption: "Koltuk ve kanepeler kalın kırmızı patpat ve streç film ile sarılır.",
   },
   {
-    src: MEDIA.packingBlue,
-    title: "Mavi Patpat & Streç Ambalaj",
-    caption: "Tüm köşeler ve yüzeyler darbe emici katmanla kaplanır.",
+    src: MEDIA.packingCabinet,
+    title: "Dolap & Mobilya Koruması",
+    caption: "Ahşap ve metal detaylı dolaplar çizilmeye karşı komple sarılır.",
   },
   {
     src: MEDIA.loadingTruck1,
@@ -55,8 +55,8 @@ const CRAFT_PHOTOS = [
     caption: "Kapalı çelik kasa içinde sarsıntısız yerleşim.",
   },
   {
-    src: MEDIA.loadingTruck2,
-    title: "İlden İle Hazır Yükleme",
+    src: MEDIA.loadingTruck3,
+    title: "Komple Sarılı Ev Yüklemesi",
     caption: "Uzun yola uygun sıkı ve temiz istif düzeni.",
   },
 ];
@@ -71,22 +71,31 @@ export function HomePage() {
   return (
     <div className="bg-[#F6F7F4] text-[#0E1612]">
       {/* =====================================================================
-          1. FULL-BLEED CINEMA HERO (Pulled-back crisp full truck + editorial dock)
+          1. FULL-BLEED EDGE-TO-EDGE HERO (Zero box, full uncropped truck!)
          ===================================================================== */}
-      <section className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#070C09] pt-24 sm:pt-28 pb-8 sm:pb-10">
-        {/* Subtle studio emerald ambient light behind truck */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-16 left-1/2 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-[#16A34A]/18 blur-[150px]"
-        />
+      <section className="relative w-full overflow-hidden bg-[#070C09] pb-10 sm:pb-14">
+        {/* Seamless Full-Width Uncropped Truck Stage (Edge-to-Edge, No Box!) */}
+        <div className="relative w-full overflow-hidden bg-[#070C09] pt-20 sm:pt-24">
+          {/* Ambient blurred full-bleed background echo so wide screens melt seamlessly */}
+          <img
+            src={MEDIA.fleetHero}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-3xl brightness-50"
+          />
 
-        {/* Pulled-back Full Uncropped 16:9 Truck Visual Stage */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-2">
+          {/* Top scrim for transparent navbar legibility */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#070C09]/90 via-[#070C09]/45 to-transparent"
+          />
+
+          {/* Full Uncropped Hero Truck Image — 100% visible bumper-to-bumper & roof-to-tires */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.985 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mx-auto aspect-[16/9] w-full max-w-[780px] xl:max-w-[880px] overflow-hidden rounded-3xl border border-white/15 bg-[#0A100D] shadow-2xl shadow-black/70"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 mx-auto flex w-full justify-center"
           >
             <img
               src={MEDIA.fleetHero}
@@ -94,22 +103,26 @@ export function HomePage() {
               fetchPriority="high"
               width={1672}
               height={941}
-              className="h-full w-full object-cover"
+              className="block h-auto max-h-[76svh] w-full object-contain sm:[mask-image:linear-gradient(to_right,transparent_0%,black_4%,black_96%,transparent_100%)]"
             />
-            {/* Corner badge on visual stage */}
-            <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0A100D]/80 px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wide text-white backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
-                <span>KIRŞEHİR MERKEZ • EVDEN EVE • ASANSÖRLÜ • OFİS • 81 İL</span>
-              </span>
-            </div>
           </motion.div>
+
+          {/* Seamless bottom fade into dark typography & QuoteBar area */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 sm:h-32 bg-gradient-to-t from-[#070C09] via-[#070C09]/70 to-transparent"
+          />
         </div>
 
         {/* Clean Unobstructed Editorial Headline + Quote Bar Below Truck */}
-        <div className="relative z-10 mx-auto mt-6 flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
+        <div className="relative z-30 mx-auto -mt-8 sm:-mt-12 flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl space-y-2.5">
+            <div className="max-w-3xl space-y-3">
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-[11px] font-semibold tracking-wide text-white/90 backdrop-blur-md">
+                <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
+                <span>KIRŞEHİR MERKEZ • EVDEN EVE • ASANSÖRLÜ • OFİS • 81 İL</span>
+              </div>
+
               <motion.h1
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -261,13 +274,17 @@ export function HomePage() {
                             ))}
                           </ul>
 
-                          {/* Mobile inline preview */}
-                          <div className="overflow-hidden rounded-2xl lg:hidden">
+                          {/* Mobile inline preview — exact natural aspect ratio, zero cropping */}
+                          <div className="overflow-hidden rounded-2xl bg-[#0A100D] lg:hidden">
                             <img
                               src={service.image}
                               alt={service.imageAlt}
                               loading="lazy"
-                              className="h-60 w-full object-cover"
+                              className={`w-full object-contain ${
+                                service.imageOrientation === "landscape"
+                                  ? "aspect-[16/9]"
+                                  : "max-h-[420px]"
+                              }`}
                             />
                           </div>
 
@@ -300,39 +317,41 @@ export function HomePage() {
             })}
           </div>
 
-          {/* Sticky Editorial Visual Stage (Desktop) */}
+          {/* Sticky Editorial Visual Stage (Desktop — adapts to exact photo orientation, zero cropping!) */}
           <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-28">
-            <div className="relative overflow-hidden rounded-[2rem] bg-[#0A100D] shadow-2xl shadow-black/15">
-              <div className="relative aspect-[4/5] w-full overflow-hidden">
+            <div className="overflow-hidden rounded-[2rem] border border-black/10 bg-[#0A100D] shadow-2xl shadow-black/15">
+              <div className="relative flex w-full items-center justify-center overflow-hidden bg-[#0D1511]">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={activeService.id}
                     src={activeService.image}
                     alt={activeService.imageAlt}
-                    initial={{ opacity: 0, scale: 1.04 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.98 }}
-                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                    className="h-full w-full object-cover"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className={`w-full object-contain ${
+                      activeService.imageOrientation === "landscape"
+                        ? "aspect-[16/9]"
+                        : "aspect-[3/4] max-h-[500px]"
+                    }`}
                   />
                 </AnimatePresence>
 
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0A100D] via-[#0A100D]/70 to-transparent" />
-
-                <div className="absolute top-5 left-5">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/55 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+                <div className="absolute top-4 left-4">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0A100D]/80 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
                     <Sparkles className="h-3.5 w-3.5 text-[#22C55E]" />
                     {activeService.badge}
                   </span>
                 </div>
+              </div>
 
-                <div className="absolute inset-x-6 bottom-6 text-white">
-                  <p className="font-mono text-xs text-[#22C55E]">{activeService.number} / 04</p>
-                  <p className="mt-1 text-2xl font-extrabold tracking-tight">
-                    {activeService.title}
-                  </p>
-                  <p className="mt-1 text-sm text-white/75">{activeService.tagline}</p>
-                </div>
+              <div className="border-t border-white/10 p-6 text-white">
+                <p className="font-mono text-xs text-[#22C55E]">{activeService.number} / 04</p>
+                <p className="mt-1 text-2xl font-extrabold tracking-tight">
+                  {activeService.title}
+                </p>
+                <p className="mt-1 text-sm text-white/75">{activeService.tagline}</p>
               </div>
             </div>
           </div>
@@ -417,13 +436,13 @@ export function HomePage() {
                     caption: photo.caption,
                   })
                 }
-                className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-[#121B16] text-left cursor-pointer"
+                className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-[#121B16] text-left cursor-pointer"
               >
                 <img
                   src={photo.src}
                   alt={photo.title}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4">
                   <p className="text-sm font-bold text-white">{photo.title}</p>
@@ -512,17 +531,20 @@ export function HomePage() {
           6. PANORAMIC FLEET PROOF + TESTIMONIALS + FAQ
          ===================================================================== */}
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 sm:pb-28 lg:px-8">
-        {/* Panoramic Own-Fleet Showcase */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="relative overflow-hidden rounded-[2rem] bg-[#0A100D] lg:col-span-8 min-h-[340px] sm:min-h-[440px]">
-            <img
-              src={MEDIA.fleetClean}
-              alt="Kırşehir Deveci Nakliyat kapalı çelik kasa özmal nakliye aracı"
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0A100D]/90 via-transparent to-transparent" />
-            <div className="absolute inset-x-6 bottom-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between text-white">
+        {/* Panoramic Own-Fleet Showcase — Exact Uncropped Aspect Ratios */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+          <div className="flex flex-col overflow-hidden rounded-[2rem] border border-black/10 bg-[#0A100D] lg:col-span-8">
+            <div className="w-full overflow-hidden bg-[#0D1511]">
+              <img
+                src={MEDIA.fleetClean}
+                alt="Kırşehir Deveci Nakliyat kapalı çelik kasa özmal nakliye aracı"
+                loading="lazy"
+                width={1672}
+                height={941}
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </div>
+            <div className="flex flex-1 flex-col justify-between gap-3 p-6 sm:flex-row sm:items-end sm:justify-between text-white">
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#16A34A] px-3 py-1 text-xs font-bold">
                   <ShieldCheck className="h-3.5 w-3.5" />
@@ -532,19 +554,22 @@ export function HomePage() {
                   Aracı komisyoncu değil, Kırşehir&apos;in kendi firması.
                 </h3>
               </div>
-              <span className="font-mono text-xs text-white/75">KAPALI ÇELİK KASA</span>
+              <span className="font-mono text-xs text-white/65 shrink-0">KAPALI ÇELİK KASA</span>
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-[2rem] bg-[#0A100D] lg:col-span-4 min-h-[340px] sm:min-h-[440px]">
-            <img
-              src={MEDIA.fleetRear}
-              alt="40 ACV 697 Kırşehir plakalı Deveci Nakliyat aracı"
-              loading="lazy"
-              className="h-full w-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0A100D]/90 via-transparent to-transparent" />
-            <div className="absolute inset-x-6 bottom-6 text-white">
+          <div className="flex flex-col overflow-hidden rounded-[2rem] border border-black/10 bg-[#0A100D] lg:col-span-4">
+            <div className="flex flex-1 items-center justify-center overflow-hidden bg-[#0D1511] p-3">
+              <img
+                src={MEDIA.fleetRear}
+                alt="40 ACV 697 Kırşehir plakalı Deveci Nakliyat aracı"
+                loading="lazy"
+                width={853}
+                height={1844}
+                className="max-h-[430px] w-auto rounded-2xl object-contain"
+              />
+            </div>
+            <div className="border-t border-white/10 p-6 text-white">
               <p className="font-mono text-xs uppercase tracking-widest text-[#22C55E]">
                 GERÇEK 40 PLAKA
               </p>
