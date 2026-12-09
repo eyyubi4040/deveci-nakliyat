@@ -6,10 +6,10 @@ import { QuoteBar } from "./QuoteBar";
 
 const HERO_SLIDES = [
   {
-    id: "tir",
-    label: "TIR",
-    src: MEDIA.heroTirWide,
-    alt: "Kırşehir Deveci Nakliyat logolu büyük kapalı kasa TIR ile şehirler arası evden eve nakliyat",
+    id: "tir-asansor",
+    label: "Yükleme",
+    src: MEDIA.heroTirLiftWide,
+    alt: "Kırşehir Deveci Nakliyat logolu TIR ve dış cephe mobil asansör ile apartmandan eşya yüklemesi",
   },
   {
     id: "kapali-kasa",
