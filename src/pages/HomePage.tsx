@@ -204,10 +204,10 @@ export function HomePage() {
                         role="tab"
                         aria-selected={active}
                         onClick={() => setHeroSlideIdx(idx)}
-                        className={`h-9 rounded-full px-3.5 text-xs font-semibold transition-colors cursor-pointer ${
+                        className={`h-9 whitespace-nowrap rounded-full px-3.5 text-xs font-semibold transition-colors cursor-pointer ${
                           active
                             ? "bg-[#16A34A] text-white"
-                            : "text-white/70 hover:text-white"
+                            : "text-white/75 hover:text-white"
                         }`}
                       >
                         {slide.label}
