@@ -30,7 +30,9 @@ export function SeoHead({
 }: SeoHeadProps) {
   useEffect(() => {
     document.title = title;
-    const origin = window.location.origin;
+    const isLocal =
+      window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+    const origin = isLocal ? window.location.origin : "https://kirsehirdevecinakliyat.com";
     const canonicalUrl = `${origin}${path === "/" ? "" : path}`;
 
     upsertMeta("name", "description", description);

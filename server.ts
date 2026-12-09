@@ -2,6 +2,7 @@ import path from "path";
 import { REGION_PAGES, getRegionBySlug } from "./src/data/regionsData";
 
 const PORT = Number(process.env.PORT || 3000);
+const DEFAULT_SITE_URL = "https://kirsehirdevecinakliyat.com";
 const DIST_DIR = path.resolve(import.meta.dir, "dist");
 const HERO_IMAGE = "https://storage.googleapis.com/eycodex/deveci-nakliyat/media/hero-truck-wide.jpg";
 const LOGO_IMAGE = "https://storage.googleapis.com/eycodex/deveci-nakliyat/media/logo.png";
@@ -47,10 +48,11 @@ function getBaseUrl(req: Request): string {
   if (process.env.SITE_URL) {
     return process.env.SITE_URL.replace(/\/+$/, "");
   }
-  const proto = req.headers.get("x-forwarded-proto") || "https";
-  const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || `localhost:${PORT}`;
-  const scheme = host.startsWith("localhost") || host.startsWith("127.") ? "http" : proto;
-  return `${scheme}://${host}`;
+  const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || "";
+  if (host.startsWith("localhost") || host.startsWith("127.")) {
+    return `http://${host}`;
+  }
+  return DEFAULT_SITE_URL;
 }
 
 function buildBusinessJsonLd(baseUrl: string, extraAreas: string[] = []): Record<string, unknown> {

@@ -15,6 +15,7 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 ENV PORT=3000
+ENV SITE_URL=https://kirsehirdevecinakliyat.com
 
 COPY --from=builder /app/dist ./dist
 COPY server.ts ./server.ts
