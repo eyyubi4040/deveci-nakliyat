@@ -6,14 +6,20 @@ import { QuoteBar } from "./QuoteBar";
 
 const HERO_SLIDES = [
   {
+    id: "tir",
+    label: "TIR",
+    src: MEDIA.heroTirWide,
+    alt: "Kırşehir Deveci Nakliyat logolu büyük kapalı kasa TIR ile şehirler arası evden eve nakliyat",
+  },
+  {
     id: "kapali-kasa",
-    label: "Kapalı Kasa Filo",
+    label: "Kapalı Kasa",
     src: MEDIA.heroWide,
     alt: "Kırşehir Deveci Nakliyat evden eve, asansörlü ve şehirler arası kapalı kasa nakliye kamyonu",
   },
   {
     id: "asansorlu",
-    label: "Dış Cephe Asansörlü",
+    label: "Asansörlü",
     src: MEDIA.heroElevatorWide,
     alt: "Kırşehir Deveci Nakliyat dış cephe mobil asansörlü nakliyat aracı",
   },
