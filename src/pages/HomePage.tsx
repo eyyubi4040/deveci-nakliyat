@@ -22,6 +22,7 @@ import {
   buildWhatsAppUrl,
 } from "../data/siteData";
 import { HeroSection } from "../components/HeroSection";
+import { QuoteBar } from "../components/QuoteBar";
 import { VideoReelCard } from "../components/VideoReelCard";
 import { LightboxDialog, type LightboxMedia } from "../components/LightboxDialog";
 import { WhatsAppIcon } from "../components/WhatsAppIcon";
@@ -91,6 +92,27 @@ export function HomePage() {
       />
 
       <HeroSection />
+
+      {/* Quick quote bar — moved directly below the hero */}
+      <section
+        aria-labelledby="hizli-teklif"
+        className="bg-[#0A100D] pb-12 pt-4 md:pb-16 md:pt-8"
+      >
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+            <h2
+              id="hizli-teklif"
+              className="text-2xl font-extrabold leading-[1.2] tracking-[-0.02em] text-white sm:text-3xl"
+            >
+              30 saniyede <span className="text-[#22C55E]">ücretsiz fiyat teklifi</span> alın.
+            </h2>
+            <p className="text-sm leading-relaxed text-white/60">
+              Bilgileri seçin, WhatsApp'tan anında dönüş yapalım.
+            </p>
+          </div>
+          <QuoteBar />
+        </div>
+      </section>
 
       {/* =====================================================================
           2. ARCHITECTURAL TRUST RIBBON

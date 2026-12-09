@@ -29,8 +29,9 @@ export function QuoteBar() {
     <motion.form
       onSubmit={handleSubmit}
       initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className="w-full rounded-3xl border border-white/15 bg-[#0A100D]/80 p-3 sm:p-4 backdrop-blur-2xl shadow-2xl shadow-black/50"
       aria-label="Hızlı taşıma fiyat teklifi çubuğu"
     >

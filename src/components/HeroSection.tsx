@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Phone } from "lucide-react";
 import { CONTACT, MEDIA } from "../data/siteData";
-import { QuoteBar } from "./QuoteBar";
+import { HeroStats } from "./HeroStats";
 
 const HERO_SLIDES = [
   {
@@ -180,7 +180,7 @@ export function HeroSection() {
           </div>
         </div>
 
-        <QuoteBar />
+        <HeroStats />
       </div>
     </section>
   );

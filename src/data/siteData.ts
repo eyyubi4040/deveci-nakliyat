@@ -44,6 +44,14 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
+/** Hero sayaç değerleri — gerçek rakamlarla buradan güncellenir. */
+export const HERO_STATS = [
+  { id: "moves", value: 2500, decimals: 0, suffix: "+", label: "Tamamlanan Taşıma" },
+  { id: "years", value: 15, decimals: 0, suffix: "+", label: "Yıllık Tecrübe" },
+  { id: "cities", value: 81, decimals: 0, suffix: "", label: "İle Hizmet" },
+  { id: "rating", value: 4.9, decimals: 1, suffix: "/5", label: "Müşteri Puanı" },
+] as const;
+
 export interface ServiceItem {
   id: string;
   number: string;
