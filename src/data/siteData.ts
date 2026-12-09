@@ -171,94 +171,108 @@ export const VIDEO_REELS: VideoReelItem[] = [
 export interface GalleryItem {
   id: string;
   title: string;
-  category: "paketleme" | "arac";
+  category: "arac" | "paketleme";
   categoryLabel: string;
   src: string;
-  aspect: "landscape" | "portrait" | "square";
+  aspect: "landscape" | "portrait";
+  fit?: "cover" | "contain";
   caption: string;
 }
 
 export const GALLERY_PHOTOS: GalleryItem[] = [
+  // 4 balanced 16:9 landscape fleet cards (2x2 grid)
+  {
+    id: "hero-wide",
+    title: "Kırşehir Deveci Nakliyat Kapalı Kasa",
+    category: "arac",
+    categoryLabel: "Araç Filomuz",
+    src: MEDIA.heroWide,
+    aspect: "landscape",
+    caption: "Kırşehir merkez çıkışlı, 81 ile doğrudan sefer yapan kapalı çelik kasa aracımız.",
+  },
+  {
+    id: "hero-elevator",
+    title: "Dış Cephe Mobil Asansörlü Araç",
+    category: "arac",
+    categoryLabel: "Araç Filomuz",
+    src: MEDIA.heroElevatorWide,
+    aspect: "landscape",
+    caption: "Yüksek katlarda eşyaları merdivene değmeden güvenle indiren mobil asansör sistemimiz.",
+  },
   {
     id: "fleet-hero",
-    title: "Deveci Nakliyat Ana Filo Aracı",
+    title: "Şehir İçi & Şehirler Arası Çelik Kasa",
     category: "arac",
-    categoryLabel: "Araç & İstifleme",
+    categoryLabel: "Araç Filomuz",
     src: MEDIA.fleetHero,
     aspect: "landscape",
-    caption: "Kırşehir içi ve 81 il seferlerinde kullanılan kapalı çelik kasa aracımız.",
+    caption: "Kırşehir içi ve ilden ile evden eve taşımalarda kullandığımız geniş hacimli aracımız.",
   },
+  {
+    id: "fleet-clean",
+    title: "Yalıtımlı Kapalı Kasa Nakliye",
+    category: "arac",
+    categoryLabel: "Araç Filomuz",
+    src: MEDIA.fleetClean,
+    aspect: "landscape",
+    caption: "Yağmur, toz ve yol sarsıntısına karşı tam korumalı kapalı kasa donanımı.",
+  },
+
+  // 6 balanced 3:4 portrait packing & loading cards (3x2 grid)
   {
     id: "packing-livingroom",
     title: "Salon Takımı 3 Kat Sarım",
     category: "paketleme",
-    categoryLabel: "Paketleme",
+    categoryLabel: "Paketleme & İstifleme",
     src: MEDIA.packingLivingroom,
     aspect: "portrait",
-    caption: "Koltuk ve kanepeler kalın kırmızı patpat ve streç film ile tozsuz taşınır.",
-  },
-  {
-    id: "loading-truck-1",
-    title: "Araç İçi Düzenli İstifleme",
-    category: "arac",
-    categoryLabel: "Araç & İstifleme",
-    src: MEDIA.loadingTruck1,
-    aspect: "portrait",
-    caption: "Yükleme sırasında eşyaların birbirine temas edip zarar görmemesi için dengeli dizilim.",
-  },
-  {
-    id: "packing-blue",
-    title: "Mavi Patpat & Streç Koruma",
-    category: "paketleme",
-    categoryLabel: "Paketleme",
-    src: MEDIA.packingBlue,
-    aspect: "square",
-    caption: "Oturma grubu ve modüler parçaların tüm yüzeyleri darbe emici katmanla kaplanır.",
-  },
-  {
-    id: "fleet-rear",
-    title: "40 Plaka Kırşehir Özmal Aracımız",
-    category: "arac",
-    categoryLabel: "Araç & İstifleme",
-    src: MEDIA.fleetRear,
-    aspect: "portrait",
-    caption: "40 ACV 697 — Kırşehir merkezli kendi özmal kapalı kasa aracımız.",
+    caption: "Koltuk ve kanepeler kalın kırmızı patpat ve streç film ile tozsuz sarılır.",
   },
   {
     id: "packing-cabinet",
     title: "Mobilya & Dolap Ambalajı",
     category: "paketleme",
-    categoryLabel: "Paketleme",
+    categoryLabel: "Paketleme & İstifleme",
     src: MEDIA.packingCabinet,
     aspect: "portrait",
-    caption: "Ahşap ve metal detaylı dolaplar çizilmeye karşı komple sarılır.",
+    caption: "Ahşap ve metal detaylı dolaplar çizilmeye karşı köşeden köşeye kaplanır.",
   },
   {
-    id: "fleet-clean",
-    title: "Şehirler Arası Kapalı Kasa",
-    category: "arac",
-    categoryLabel: "Araç & İstifleme",
-    src: MEDIA.fleetClean,
-    aspect: "landscape",
-    caption: "Yağmur, toz ve yol sarsıntısına karşı yalıtımlı kapalı kasa araçlarımız.",
-  },
-  {
-    id: "loading-truck-2",
-    title: "İlden İle Uzun Yol Yüklemesi",
-    category: "arac",
-    categoryLabel: "Araç & İstifleme",
-    src: MEDIA.loadingTruck2,
+    id: "packing-blue",
+    title: "Mavi Patpat & Streç Koruma",
+    category: "paketleme",
+    categoryLabel: "Paketleme & İstifleme",
+    src: MEDIA.packingBlue,
     aspect: "portrait",
-    caption: "Uzun mesafeli ilden ile taşımalarda sıkı ve güvenli araç içi yerleşim.",
+    caption: "Oturma grubu ve modüler parçalar darbe emici çok katmanlı ambalajla hazırlanır.",
+  },
+  {
+    id: "loading-truck-1",
+    title: "Araç İçi Dengeli İstifleme",
+    category: "paketleme",
+    categoryLabel: "Paketleme & İstifleme",
+    src: MEDIA.loadingTruck1,
+    aspect: "portrait",
+    caption: "Yükleme sırasında eşyaların birbirine temas etmemesi için düzenli istif yapılır.",
   },
   {
     id: "loading-truck-3",
-    title: "Komple Sarılı Ev Eşyası Yüklemesi",
-    category: "arac",
-    categoryLabel: "Araç & İstifleme",
+    title: "Komple Sarılı Ev Yüklemesi",
+    category: "paketleme",
+    categoryLabel: "Paketleme & İstifleme",
     src: MEDIA.loadingTruck3,
     aspect: "portrait",
-    caption: "Halılardan koltuklara kadar her eşya temiz şekilde istiflenir.",
+    caption: "Halılardan koltuklara kadar tüm ev eşyaları temiz şekilde araç içine yerleştirilir.",
+  },
+  {
+    id: "fleet-rear",
+    title: "40 ACV 697 Kırşehir Özmal Aracımız",
+    category: "paketleme",
+    categoryLabel: "Kırşehir Özmal Filo",
+    src: MEDIA.fleetRear,
+    aspect: "portrait",
+    fit: "contain",
+    caption: "40 ACV 697 — Aracı komisyoncu değil, Kırşehir merkezli kendi özmal aracımız.",
   },
 ];
 

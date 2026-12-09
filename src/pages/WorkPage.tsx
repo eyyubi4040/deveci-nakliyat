@@ -1,17 +1,17 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Film, Camera, Expand } from "lucide-react";
+import { Film, Truck, PackageCheck, Expand } from "lucide-react";
 import { GALLERY_PHOTOS, VIDEO_REELS } from "../data/siteData";
 import { VideoReelCard } from "../components/VideoReelCard";
 import { LightboxDialog, type LightboxMedia } from "../components/LightboxDialog";
 
-type FilterType = "tumu" | "videolar" | "paketleme" | "arac";
+type FilterType = "tumu" | "videolar" | "arac" | "paketleme";
 
 const FILTERS: { id: FilterType; label: string }[] = [
   { id: "tumu", label: "Tümü" },
   { id: "videolar", label: "Saha Videoları" },
-  { id: "paketleme", label: "Paketleme & Ambalaj" },
-  { id: "arac", label: "Araç & İstifleme" },
+  { id: "arac", label: "Araç Filomuz" },
+  { id: "paketleme", label: "Paketleme & İstifleme" },
 ];
 
 export function WorkPage() {
@@ -19,18 +19,17 @@ export function WorkPage() {
   const [lightboxMedia, setLightboxMedia] = useState<LightboxMedia | null>(null);
 
   const showVideos = filter === "tumu" || filter === "videolar";
-  const filteredPhotos =
-    filter === "videolar"
-      ? []
-      : filter === "tumu"
-      ? GALLERY_PHOTOS
-      : GALLERY_PHOTOS.filter((p) => p.category === filter);
+  const showFleet = filter === "tumu" || filter === "arac";
+  const showPacking = filter === "tumu" || filter === "paketleme";
+
+  const fleetPhotos = GALLERY_PHOTOS.filter((p) => p.category === "arac");
+  const packingPhotos = GALLERY_PHOTOS.filter((p) => p.category === "paketleme");
 
   return (
     <div className="bg-[#F6F7F4] pt-28 pb-20 sm:pt-36 sm:pb-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-6 border-b border-black/10 pb-10 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#15803D]">
               ÇALIŞMALARIMIZ
@@ -40,7 +39,7 @@ export function WorkPage() {
             </h1>
             <p className="mt-4 text-base leading-relaxed text-[#0E1612]/70 sm:text-lg">
               Kırşehir ve şehirler arası taşımalarımızdan çekilen kendi fotoğraf ve videolarımızı
-              inceleyin. Hiçbir görsel stok değildir.
+              düzenli kategoriler altında inceleyebilirsiniz.
             </p>
           </div>
 
@@ -68,13 +67,19 @@ export function WorkPage() {
           </div>
         </div>
 
-        {/* Videos Band */}
+        {/* 1. Saha Videoları — Aligned 3-column grid */}
         {showVideos && (
           <section className="mt-14">
-            <div className="mb-6 flex items-center gap-2 text-sm font-bold text-[#0E1612]">
-              <Film className="h-4 w-4 text-[#16A34A]" />
-              <span>Saha Videoları ({VIDEO_REELS.length})</span>
+            <div className="mb-6 flex items-center justify-between">
+              <div className="flex items-center gap-2.5 text-base font-extrabold text-[#0E1612]">
+                <Film className="h-5 w-5 text-[#16A34A]" />
+                <span>Saha Videoları</span>
+              </div>
+              <span className="font-mono text-xs text-[#0E1612]/50">
+                {VIDEO_REELS.length} VİDEO
+              </span>
             </div>
+
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {VIDEO_REELS.map((reel) => (
                 <VideoReelCard
@@ -95,16 +100,81 @@ export function WorkPage() {
           </section>
         )}
 
-        {/* Photos Grid */}
-        {filteredPhotos.length > 0 && (
+        {/* 2. Araç Filomuz — Aligned 2x2 16:9 landscape grid */}
+        {showFleet && (
           <section className="mt-16">
-            <div className="mb-6 flex items-center gap-2 text-sm font-bold text-[#0E1612]">
-              <Camera className="h-4 w-4 text-[#16A34A]" />
-              <span>Fotoğraflar ({filteredPhotos.length})</span>
+            <div className="mb-6 flex items-center justify-between">
+              <div className="flex items-center gap-2.5 text-base font-extrabold text-[#0E1612]">
+                <Truck className="h-5 w-5 text-[#16A34A]" />
+                <span>Araç Filomuz</span>
+              </div>
+              <span className="font-mono text-xs text-[#0E1612]/50">
+                {fleetPhotos.length} GÖRSEL
+              </span>
             </div>
 
-            <div className="columns-1 gap-5 sm:columns-2 lg:columns-3 space-y-5">
-              {filteredPhotos.map((photo, idx) => (
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {fleetPhotos.map((photo, idx) => (
+                <motion.button
+                  key={photo.id}
+                  type="button"
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.4, delay: (idx % 2) * 0.06 }}
+                  onClick={() =>
+                    setLightboxMedia({
+                      type: "image",
+                      src: photo.src,
+                      title: photo.title,
+                      caption: photo.caption,
+                    })
+                  }
+                  className="group flex flex-col overflow-hidden rounded-3xl border border-black/10 bg-white text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md cursor-pointer"
+                >
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0A100D]">
+                    <img
+                      src={photo.src}
+                      alt={photo.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute top-3.5 right-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
+                      <Expand className="h-4 w-4" />
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                    <div>
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#15803D]">
+                        {photo.categoryLabel}
+                      </span>
+                      <h2 className="mt-1 text-lg font-extrabold text-[#0E1612]">{photo.title}</h2>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#0E1612]/65">
+                        {photo.caption}
+                      </p>
+                    </div>
+                  </div>
+                </motion.button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 3. Paketleme & İstifleme — Aligned 3x2 uniform 3:4 portrait grid */}
+        {showPacking && (
+          <section className="mt-16">
+            <div className="mb-6 flex items-center justify-between">
+              <div className="flex items-center gap-2.5 text-base font-extrabold text-[#0E1612]">
+                <PackageCheck className="h-5 w-5 text-[#16A34A]" />
+                <span>Paketleme & Araç İçi İstifleme</span>
+              </div>
+              <span className="font-mono text-xs text-[#0E1612]/50">
+                {packingPhotos.length} FOTOĞRAF
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {packingPhotos.map((photo, idx) => (
                 <motion.button
                   key={photo.id}
                   type="button"
@@ -120,25 +190,27 @@ export function WorkPage() {
                       caption: photo.caption,
                     })
                   }
-                  className="group relative block w-full break-inside-avoid overflow-hidden rounded-3xl border border-black/10 bg-white text-left shadow-sm cursor-pointer"
+                  className="group flex flex-col overflow-hidden rounded-3xl border border-black/10 bg-white text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md cursor-pointer"
                 >
-                  <div className="relative overflow-hidden bg-[#0A100D]">
+                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#0A100D]">
                     <img
                       src={photo.src}
                       alt={photo.title}
                       loading="lazy"
-                      className="block h-auto w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                      className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.03] ${
+                        photo.fit === "contain" ? "object-contain p-2" : "object-cover"
+                      }`}
                     />
-                    <span className="absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
+                    <span className="absolute top-3.5 right-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
                       <Expand className="h-4 w-4" />
                     </span>
                   </div>
-                  <div className="p-4 sm:p-5">
+                  <div className="flex flex-1 flex-col p-5">
                     <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#15803D]">
                       {photo.categoryLabel}
                     </span>
                     <h2 className="mt-1 text-base font-extrabold text-[#0E1612]">{photo.title}</h2>
-                    <p className="mt-1 text-xs leading-relaxed text-[#0E1612]/65">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#0E1612]/65">
                       {photo.caption}
                     </p>
                   </div>
