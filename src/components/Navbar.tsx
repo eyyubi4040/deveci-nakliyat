@@ -44,9 +44,9 @@ export function Navbar() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
         <div
-          className={`mx-auto flex h-[68px] sm:h-[78px] max-w-7xl items-center justify-between rounded-full border px-3 sm:px-5 transition-all duration-300 ${
+          className={`mx-auto flex h-16 sm:h-[70px] max-w-7xl items-center justify-between rounded-full border px-4 sm:px-6 transition-all duration-300 ${
             useDarkSurface
-              ? "border-white/15 bg-[#0A100D]/75 text-white backdrop-blur-xl shadow-lg shadow-black/30"
+              ? "border-white/15 bg-[#0A100D]/65 text-white backdrop-blur-xl shadow-lg shadow-black/25"
               : "border-black/10 bg-white/95 text-[#0E1612] backdrop-blur-xl shadow-lg shadow-black/5"
           }`}
         >
@@ -59,9 +59,9 @@ export function Navbar() {
             <img
               src={useDarkSurface ? MEDIA.logoDark : MEDIA.logo}
               alt="Kırşehir Deveci Nakliyat Logo"
-              width={216}
-              height={72}
-              className="h-11 sm:h-[52px] md:h-14 w-auto object-contain transition-opacity duration-200"
+              width={200}
+              height={66}
+              className="h-11 sm:h-12 w-auto object-contain transition-opacity duration-200"
             />
           </Link>
 

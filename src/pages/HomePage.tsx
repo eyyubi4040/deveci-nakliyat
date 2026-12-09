@@ -71,89 +71,89 @@ export function HomePage() {
   return (
     <div className="bg-[#F6F7F4] text-[#0E1612]">
       {/* =====================================================================
-          1. FULL-BLEED EDGE-TO-EDGE HERO (Zero box, full uncropped truck!)
+          1. FULL-BLEED CINEMA HERO (Version 1 overlaid layout + pulled-back uncropped truck)
          ===================================================================== */}
-      <section className="relative w-full overflow-hidden bg-[#070C09] pb-10 sm:pb-14">
-        {/* Seamless Full-Width Uncropped Truck Stage (Edge-to-Edge, No Box!) */}
-        <div className="relative w-full overflow-hidden bg-[#070C09] pt-20 sm:pt-24">
-          {/* Ambient blurred full-bleed background echo so wide screens melt seamlessly */}
+      <section className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#0A100D] pt-24 pb-6 sm:pb-10">
+        {/* Layer 1: Full-bleed atmospheric backdrop so wide screens fill edge-to-edge */}
+        <img
+          src={MEDIA.fleetHero}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-2xl brightness-50"
+        />
+
+        {/* Layer 2: Crisp, pulled-back, 100% uncropped truck seamlessly blended edge-to-edge */}
+        <div className="pointer-events-none absolute inset-0 flex items-start sm:items-center justify-center pt-16 sm:pt-6">
           <img
             src={MEDIA.fleetHero}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-3xl brightness-50"
-          />
-
-          {/* Top scrim for transparent navbar legibility */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#070C09]/90 via-[#070C09]/45 to-transparent"
-          />
-
-          {/* Full Uncropped Hero Truck Image — 100% visible bumper-to-bumper & roof-to-tires */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 mx-auto flex w-full justify-center"
-          >
-            <img
-              src={MEDIA.fleetHero}
-              alt="Kırşehir Deveci Nakliyat evden eve, asansörlü ve şehirler arası nakliye aracı"
-              fetchPriority="high"
-              width={1672}
-              height={941}
-              className="block h-auto max-h-[76svh] w-full object-contain sm:[mask-image:linear-gradient(to_right,transparent_0%,black_4%,black_96%,transparent_100%)]"
-            />
-          </motion.div>
-
-          {/* Seamless bottom fade into dark typography & QuoteBar area */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 sm:h-32 bg-gradient-to-t from-[#070C09] via-[#070C09]/70 to-transparent"
+            alt="Kırşehir Deveci Nakliyat evden eve, asansörlü ve şehirler arası nakliye aracı"
+            fetchPriority="high"
+            width={1672}
+            height={941}
+            className="h-auto max-h-[88svh] w-full object-contain sm:[mask-image:linear-gradient(to_right,transparent_0%,black_6%,black_94%,transparent_100%)]"
           />
         </div>
 
-        {/* Clean Unobstructed Editorial Headline + Quote Bar Below Truck */}
-        <div className="relative z-30 mx-auto -mt-8 sm:-mt-12 flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl space-y-3">
-              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-[11px] font-semibold tracking-wide text-white/90 backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
-                <span>KIRŞEHİR MERKEZ • EVDEN EVE • ASANSÖRLÜ • OFİS • 81 İL</span>
-              </div>
+        {/* Layer 3: Editorial Scrim Overlays (keeps truck sharp while headline & bar stay crystal clear) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0A100D]/75 via-[#0A100D]/20 to-[#0A100D]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#0A100D] via-[#0A100D]/82 to-transparent"
+        />
 
-              <motion.h1
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem]"
-              >
-                Kırşehir&apos;den 81 İle,{" "}
-                <span className="text-[#22C55E]">Tek Çizik Olmadan.</span>
-              </motion.h1>
+        {/* Hero Foreground — Everything cleanly visible above the fold */}
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-6 sm:gap-7 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl space-y-4">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-black/50 px-4 py-1.5 text-xs font-semibold tracking-wide text-white/95 backdrop-blur-md"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
+              <span>KIRŞEHİR MERKEZ</span>
+              <span className="text-white/35">•</span>
+              <span>EVDEN EVE</span>
+              <span className="text-white/35">•</span>
+              <span>ASANSÖRLÜ</span>
+              <span className="text-white/35">•</span>
+              <span>OFİS</span>
+              <span className="text-white/35">•</span>
+              <span>81 İL</span>
+            </motion.div>
 
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.14 }}
-                className="max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base"
-              >
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] sm:text-5xl lg:text-[4rem]"
+            >
+              Kırşehir&apos;den 81 İle,{" "}
+              <span className="text-[#22C55E]">Tek Çizik Olmadan.</span>
+            </motion.h1>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.16 }}
+              className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <p className="max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base lg:text-lg">
                 3 kat patpat ambalaj, dış cephe mobil asansör ve marangozlu kurulumla evinizi ya da
                 ofisinizi söz verdiğimiz saatte, sabit fiyatla taşıyoruz.
-              </motion.p>
-            </div>
+              </p>
 
-            <motion.a
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.18 }}
-              href={CONTACT.phoneTel}
-              className="inline-flex h-12 shrink-0 items-center justify-center gap-2.5 self-start rounded-full border border-white/20 bg-white/10 px-5 text-sm font-bold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#0A100D] lg:self-end"
-            >
-              <Phone className="h-4 w-4 text-[#22C55E]" />
-              <span className="font-mono">{CONTACT.phoneDisplay}</span>
-            </motion.a>
+              <a
+                href={CONTACT.phoneTel}
+                className="inline-flex h-12 shrink-0 items-center justify-center gap-2.5 self-start rounded-full border border-white/20 bg-black/45 px-5 text-sm font-bold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#0A100D]"
+              >
+                <Phone className="h-4 w-4 text-[#22C55E]" />
+                <span className="font-mono">{CONTACT.phoneDisplay}</span>
+              </a>
+            </motion.div>
           </div>
 
           {/* Bottom-Anchored Architectural Quote Bar */}
