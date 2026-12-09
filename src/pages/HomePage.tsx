@@ -84,39 +84,6 @@ const CRAFT_PHOTOS = [
   },
 ];
 
-const FLEET_STRIP = [
-  {
-    src: MEDIA.heroFleetFrontWide,
-    title: "Özmal Filomuz",
-    caption: "TIR, büyük ve küçük kamyonla her ev hacmine uygun araç.",
-  },
-  {
-    src: MEDIA.heroTirWide,
-    title: "Şehirler Arası TIR",
-    caption: "Kapalı kasa dorse ile 81 ile aktarmasız sefer.",
-  },
-  {
-    src: MEDIA.heroTirLiftWide,
-    title: "TIR + Dış Cephe Asansör",
-    caption: "Yüksek katlarda eşyalar merdivene değmeden indirilir.",
-  },
-  {
-    src: MEDIA.heroElevatorWide,
-    title: "Asansörlü Taşıma Aracı",
-    caption: "Araç üstü mobil asansör ile hızlı ve güvenli yükleme.",
-  },
-  {
-    src: MEDIA.fleetHero,
-    title: "Şehir İçi Kapalı Kasa",
-    caption: "Kırşehir içi taşımalar için geniş hacimli kamyonumuz.",
-  },
-  {
-    src: MEDIA.heroWide,
-    title: "Kırşehir Çıkışlı Seferler",
-    caption: "Yola çıkmaya hazır, logolu kapalı kasa aracımız.",
-  },
-];
-
 const HOME_FAQ_JSONLD = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -258,55 +225,8 @@ export function HomePage() {
             ))}
           </div>
 
-          {/* Branded Fleet Strip — landscape cards (trucks, TIR, lift) */}
-          <div className="mt-14">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#15803D]">
-              ARAÇ FİLOMUZ
-            </p>
-            <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-3">
-              {FLEET_STRIP.map((photo, idx) => (
-                <motion.button
-                  key={photo.title}
-                  type="button"
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ type: "spring", stiffness: 300, damping: 25, delay: (idx % 3) * 0.06 }}
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() =>
-                    setLightboxMedia({
-                      type: "image",
-                      src: photo.src,
-                      title: photo.title,
-                      caption: photo.caption,
-                    })
-                  }
-                  className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-black/10 bg-[#E9ECE6] text-left shadow-lg shadow-black/10 transition-shadow hover:shadow-xl hover:shadow-black/15 cursor-pointer lg:aspect-[16/10]"
-                >
-                  <img
-                    src={photo.src}
-                    alt={`Kırşehir Deveci Nakliyat — ${photo.title}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4">
-                    <p className="text-sm font-bold text-white sm:text-base">{photo.title}</p>
-                    <p className="mt-1 hidden text-xs leading-relaxed text-white/75 sm:block">
-                      {photo.caption}
-                    </p>
-                  </div>
-                </motion.button>
-              ))}
-            </div>
-          </div>
-
           {/* Compact Real Packing Photo Mosaic Strip */}
-          <p className="mt-14 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#15803D]">
-            PAKETLEME & İSTİFLEME
-          </p>
-          <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {CRAFT_PHOTOS.map((photo, idx) => (
               <motion.button
                 key={photo.title}
