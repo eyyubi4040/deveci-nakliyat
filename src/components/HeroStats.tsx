@@ -1,13 +1,13 @@
 import { useEffect, useRef } from "react";
 import { animate, motion, useInView } from "framer-motion";
-import { Award, MapPin, Star, Truck, type LucideIcon } from "lucide-react";
+import { Award, MapPin, PackageCheck, Truck, type LucideIcon } from "lucide-react";
 import { HERO_STATS } from "../data/siteData";
 
 const ICONS: Record<(typeof HERO_STATS)[number]["id"], LucideIcon> = {
   moves: Truck,
   years: Award,
   cities: MapPin,
-  rating: Star,
+  packing: PackageCheck,
 };
 
 function formatValue(value: number, decimals: number) {

@@ -8,7 +8,6 @@ import {
   ChevronDown,
   ShieldCheck,
   Sparkles,
-  Star,
 } from "lucide-react";
 import {
   CONTACT,
@@ -607,14 +606,6 @@ export function HomePage() {
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0E1612] sm:text-4xl">
                 Taşıdığımız aileler ve işyerleri ne diyor?
               </h2>
-            </div>
-            <div className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0E1612]">
-              <div className="flex text-[#16A34A]">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-current" />
-                ))}
-              </div>
-              <span>4.9 / 5 Memnuniyet</span>
             </div>
           </div>
 

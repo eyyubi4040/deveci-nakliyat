@@ -122,11 +122,6 @@ function buildBusinessJsonLd(baseUrl: string, extraAreas: string[] = []): Record
         ...extraAreas,
       ])
     ),
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "148",
-    },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Kırşehir Nakliyat Hizmetleri",

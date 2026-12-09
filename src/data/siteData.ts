@@ -68,7 +68,7 @@ export const HERO_STATS = [
   { id: "moves", value: 1800, decimals: 0, suffix: "+", label: "Tamamlanan Taşıma" },
   { id: "years", value: 8, decimals: 0, suffix: "+", label: "Yıllık Tecrübe" },
   { id: "cities", value: 81, decimals: 0, suffix: "", label: "İle Hizmet" },
-  { id: "rating", value: 4.9, decimals: 1, suffix: "/5", label: "Müşteri Puanı" },
+  { id: "packing", value: 3, decimals: 0, suffix: "", label: "Kat Ambalaj" },
 ] as const;
 
 export interface ServiceItem {
