@@ -81,17 +81,24 @@ const HERO_SLIDES = [
 
 export function HomePage() {
   const [heroSlideIdx, setHeroSlideIdx] = useState(0);
+  const [readySecondSlide, setReadySecondSlide] = useState(false);
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [lightboxMedia, setLightboxMedia] = useState<LightboxMedia | null>(null);
 
   useEffect(() => {
+    const preloadTimer = window.setTimeout(() => setReadySecondSlide(true), 1200);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion) return;
+    if (reducedMotion) return () => window.clearTimeout(preloadTimer);
+
     const timer = window.setInterval(() => {
+      setReadySecondSlide(true);
       setHeroSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 5500);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearTimeout(preloadTimer);
+      window.clearInterval(timer);
+    };
   }, []);
 
   const activeService = SERVICES[activeServiceIdx];
@@ -120,6 +127,7 @@ export function HomePage() {
         {/* MOBILE ONLY: Exact 16:9 edge-to-edge full-fit truck showcase (zero cropping on phones!) */}
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0A100D] md:hidden">
           {HERO_SLIDES.map((slide, idx) => {
+            if (idx > 0 && !readySecondSlide) return null;
             const isCurrent = idx === heroSlideIdx;
             return (
               <motion.img
@@ -127,6 +135,7 @@ export function HomePage() {
                 src={slide.src}
                 alt={slide.alt}
                 fetchPriority={idx === 0 ? "high" : "low"}
+                decoding={idx === 0 ? "sync" : "async"}
                 width={1344}
                 height={756}
                 initial={false}
@@ -147,6 +156,7 @@ export function HomePage() {
 
         {/* DESKTOP ONLY: Full-bleed wide-angle branded hero slides with smooth cinema crossfade */}
         {HERO_SLIDES.map((slide, idx) => {
+          if (idx > 0 && !readySecondSlide) return null;
           const isCurrent = idx === heroSlideIdx;
           return (
             <motion.img
@@ -154,6 +164,7 @@ export function HomePage() {
               src={slide.src}
               alt={slide.alt}
               fetchPriority={idx === 0 ? "high" : "low"}
+              decoding={idx === 0 ? "sync" : "async"}
               width={1344}
               height={756}
               initial={false}
@@ -243,7 +254,10 @@ export function HomePage() {
                         type="button"
                         role="tab"
                         aria-selected={active}
-                        onClick={() => setHeroSlideIdx(idx)}
+                        onClick={() => {
+                          setReadySecondSlide(true);
+                          setHeroSlideIdx(idx);
+                        }}
                         className={`h-9 whitespace-nowrap rounded-full px-3.5 text-xs font-semibold transition-colors cursor-pointer ${
                           active
                             ? "bg-[#16A34A] text-white"
