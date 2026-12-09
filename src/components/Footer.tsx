@@ -59,7 +59,7 @@ export function Footer() {
                 className="inline-block"
               >
                 <img
-                  src={MEDIA.logo}
+                  src={MEDIA.logoDark}
                   alt="Kırşehir Deveci Nakliyat"
                   loading="lazy"
                   width={216}

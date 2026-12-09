@@ -64,7 +64,7 @@ export function Navbar() {
             className="flex items-center py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16A34A] rounded-xl cursor-pointer"
           >
             <img
-              src={MEDIA.logo}
+              src={useDarkSurface ? MEDIA.logoDark : MEDIA.logo}
               alt="Kırşehir Deveci Nakliyat Logo"
               width={200}
               height={66}
