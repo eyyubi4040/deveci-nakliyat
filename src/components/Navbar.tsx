@@ -40,6 +40,13 @@ export function Navbar() {
 
   const useDarkSurface = isDarkHeroPage && !scrolled;
 
+  const handleNavClick = (to: string) => {
+    setMobileOpen(false);
+    if (location.pathname === to) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
@@ -53,8 +60,9 @@ export function Navbar() {
           {/* Original Deveci Nakliyat Logo */}
           <Link
             to="/"
+            onClick={() => handleNavClick("/")}
             aria-label="Kırşehir Deveci Nakliyat Ana Sayfa"
-            className="flex items-center py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16A34A] rounded-xl"
+            className="flex items-center py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16A34A] rounded-xl cursor-pointer"
           >
             <img
               src={MEDIA.logo}
@@ -72,6 +80,7 @@ export function Navbar() {
                 key={item.to}
                 to={item.to}
                 end={item.to === "/"}
+                onClick={() => handleNavClick(item.to)}
                 className={({ isActive }) =>
                   `relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
                     isActive
@@ -167,6 +176,7 @@ export function Navbar() {
                     key={item.to}
                     to={item.to}
                     end={item.to === "/"}
+                    onClick={() => handleNavClick(item.to)}
                     className={({ isActive }) =>
                       `flex h-12 items-center justify-between rounded-2xl px-4 text-base font-semibold transition-colors ${
                         isActive

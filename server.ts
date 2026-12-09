@@ -37,7 +37,8 @@ const server = Bun.serve({
 
     // Prevent path traversal
     const safePath = path.normalize(pathname).replace(/^(\.\.(\/|\\|$))+/, "");
-    const candidatePath = path.join(DIST_DIR, safePath === "/" ? "index.html" : safePath);
+    const isRoot = safePath === "/" || safePath === "\\" || safePath === "";
+    const candidatePath = path.join(DIST_DIR, isRoot ? "index.html" : safePath);
 
     const file = Bun.file(candidatePath);
     if (await file.exists()) {

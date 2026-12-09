@@ -9,12 +9,12 @@ import { WorkPage } from "./pages/WorkPage";
 import { ContactPage } from "./pages/ContactPage";
 
 function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   useEffect(() => {
     if (!hash) {
-      window.scrollTo({ top: 0, behavior: "instant" });
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     }
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
   return null;
 }
 

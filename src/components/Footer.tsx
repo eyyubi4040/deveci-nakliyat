@@ -52,14 +52,21 @@ export function Footer() {
           {/* Bottom Grid */}
           <div className="grid grid-cols-1 gap-10 py-12 md:grid-cols-12">
             <div className="md:col-span-5 space-y-5">
-              <img
-                src={MEDIA.logo}
-                alt="Kırşehir Deveci Nakliyat"
-                loading="lazy"
-                width={216}
-                height={72}
-                className="h-14 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)]"
-              />
+              <Link
+                to="/"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                aria-label="Kırşehir Deveci Nakliyat Ana Sayfa"
+                className="inline-block"
+              >
+                <img
+                  src={MEDIA.logo}
+                  alt="Kırşehir Deveci Nakliyat"
+                  loading="lazy"
+                  width={216}
+                  height={72}
+                  className="h-14 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)]"
+                />
+              </Link>
               <p className="max-w-sm text-sm leading-relaxed text-white/65">
                 Kırşehir merkezli kendi özmal kapalı kasa araçlarımız ve deneyimli ekibimizle evden
                 eve, asansörlü, ofis ve ilden ile taşımacılık hizmeti sunuyoruz.
@@ -124,7 +131,13 @@ export function Footer() {
           <div className="flex flex-col gap-3 border-t border-white/10 pt-8 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} Kırşehir Deveci Nakliyat. Tüm hakları saklıdır.</p>
             <div className="flex items-center gap-5">
-              <Link to="/" className="hover:text-white transition-colors">Ana Sayfa</Link>
+              <Link
+                to="/"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="hover:text-white transition-colors"
+              >
+                Ana Sayfa
+              </Link>
               <Link to="/hizmetler" className="hover:text-white transition-colors">Hizmetler</Link>
               <Link to="/calismalarimiz" className="hover:text-white transition-colors">Çalışmalarımız</Link>
               <Link to="/iletisim" className="hover:text-white transition-colors">İletişim</Link>
