@@ -65,8 +65,8 @@ export function buildWhatsAppUrl(message: string): string {
 
 /** Hero sayaç değerleri — gerçek rakamlarla buradan güncellenir. */
 export const HERO_STATS = [
-  { id: "moves", value: 2500, decimals: 0, suffix: "+", label: "Tamamlanan Taşıma" },
-  { id: "years", value: 15, decimals: 0, suffix: "+", label: "Yıllık Tecrübe" },
+  { id: "moves", value: 1800, decimals: 0, suffix: "+", label: "Tamamlanan Taşıma" },
+  { id: "years", value: 8, decimals: 0, suffix: "+", label: "Yıllık Tecrübe" },
   { id: "cities", value: 81, decimals: 0, suffix: "", label: "İle Hizmet" },
   { id: "rating", value: 4.9, decimals: 1, suffix: "/5", label: "Müşteri Puanı" },
 ] as const;
