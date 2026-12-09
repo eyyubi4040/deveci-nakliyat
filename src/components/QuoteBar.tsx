@@ -22,9 +22,9 @@ const FLOORS = [
 ];
 
 const FIELD =
-  "flex flex-col gap-1 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5 transition-colors focus-within:border-[#22C55E]/70 focus-within:bg-white/[0.08]";
+  "flex flex-col gap-1 rounded-2xl border border-black/10 bg-[#F6F7F4] px-4 py-2.5 transition-colors focus-within:border-[#16A34A]/70 focus-within:bg-white";
 const SELECT =
-  "min-w-0 bg-transparent text-sm font-semibold outline-none cursor-pointer [&>option]:bg-[#0E1612] [&>option]:text-white";
+  "min-w-0 bg-transparent text-sm font-semibold outline-none cursor-pointer [&>option]:bg-white [&>option]:text-[#0E1612]";
 
 function LocationField({
   id,
@@ -47,9 +47,9 @@ function LocationField({
     <div role="group" aria-labelledby={`${id}-label`} className={`${FIELD} sm:col-span-2 lg:col-span-3`}>
       <span
         id={`${id}-label`}
-        className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/55"
+        className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#0E1612]/55"
       >
-        <Icon className="h-3.5 w-3.5 text-[#22C55E]" />
+        <Icon className="h-3.5 w-3.5 text-[#16A34A]" />
         {label}
       </span>
       <div className="flex items-center gap-3">
@@ -57,7 +57,7 @@ function LocationField({
           value={city}
           onChange={(e) => onCity(e.target.value)}
           aria-label={`${label} şehir / bölge`}
-          className={`${SELECT} flex-1 text-white`}
+          className={`${SELECT} flex-1 text-[#0E1612]`}
         >
           {ALL_CITIES.map((c) => (
             <option key={`${id}-${c}`} value={c}>
@@ -65,12 +65,12 @@ function LocationField({
             </option>
           ))}
         </select>
-        <span className="h-5 w-px shrink-0 bg-white/15" aria-hidden="true" />
+        <span className="h-5 w-px shrink-0 bg-black/15" aria-hidden="true" />
         <select
           value={floor}
           onChange={(e) => onFloor(e.target.value)}
           aria-label={`${label} kaçıncı kat`}
-          className={`${SELECT} w-[128px] shrink-0 ${floor ? "text-white" : "text-white/55"}`}
+          className={`${SELECT} w-[128px] shrink-0 ${floor ? "text-[#0E1612]" : "text-[#0E1612]/50"}`}
         >
           <option value="">Kat seçin</option>
           {FLOORS.map((f) => (
@@ -106,7 +106,7 @@ export function QuoteBar() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="w-full rounded-3xl border border-white/15 bg-[#0A100D]/80 p-3 sm:p-4 backdrop-blur-2xl shadow-2xl shadow-black/50"
+      className="w-full rounded-3xl border border-black/10 bg-white p-3 sm:p-4 shadow-xl shadow-black/5"
       aria-label="Hızlı taşıma fiyat teklifi çubuğu"
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
@@ -132,14 +132,14 @@ export function QuoteBar() {
 
         {/* Hizmet */}
         <label className={`${FIELD} lg:col-span-2`}>
-          <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/55">
-            <Layers className="h-3.5 w-3.5 text-[#22C55E]" />
+          <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#0E1612]/55">
+            <Layers className="h-3.5 w-3.5 text-[#16A34A]" />
             Hizmet Türü
           </span>
           <select
             value={serviceType}
             onChange={(e) => setServiceType(e.target.value)}
-            className={`${SELECT} text-white`}
+            className={`${SELECT} text-[#0E1612]`}
           >
             {SERVICE_TYPES.map((type) => (
               <option key={type} value={type}>
@@ -151,14 +151,14 @@ export function QuoteBar() {
 
         {/* Oda / Kapsam */}
         <label className={`${FIELD} lg:col-span-2`}>
-          <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/55">
-            <Home className="h-3.5 w-3.5 text-[#22C55E]" />
+          <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#0E1612]/55">
+            <Home className="h-3.5 w-3.5 text-[#16A34A]" />
             Kapsam
           </span>
           <select
             value={homeSize}
             onChange={(e) => setHomeSize(e.target.value)}
-            className={`${SELECT} text-white`}
+            className={`${SELECT} text-[#0E1612]`}
           >
             {HOME_SIZES.map((size) => (
               <option key={size} value={size}>
@@ -173,7 +173,7 @@ export function QuoteBar() {
           whileHover={{ scale: 1.01 }}
           whileTap={{ scale: 0.98 }}
           type="submit"
-          className="inline-flex h-full min-h-[56px] sm:col-span-2 lg:col-span-2 items-center justify-center gap-2.5 rounded-2xl bg-[#16A34A] px-6 text-sm font-bold text-white shadow-lg shadow-[#16A34A]/30 transition-colors hover:bg-[#15803D] cursor-pointer whitespace-nowrap"
+          className="inline-flex h-full min-h-[56px] sm:col-span-2 lg:col-span-2 items-center justify-center gap-2.5 rounded-2xl bg-[#16A34A] px-6 text-sm font-bold text-white shadow-lg shadow-[#16A34A]/25 transition-colors hover:bg-[#15803D] cursor-pointer whitespace-nowrap"
         >
           <WhatsAppIcon className="h-5 w-5" />
           <span>Anında Fiyat Al</span>

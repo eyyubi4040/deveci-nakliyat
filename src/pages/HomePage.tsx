@@ -112,21 +112,21 @@ export function HomePage() {
       {/* Quick quote bar — below the trust ribbon */}
       <section
         aria-labelledby="hizli-teklif"
-        className="relative overflow-hidden bg-[#0A100D] py-12 md:py-16"
+        className="relative overflow-hidden bg-[#F6F7F4] py-12 md:py-16"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[48rem] max-w-full -translate-x-1/2 rounded-full bg-[#16A34A]/15 blur-3xl"
+          className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[48rem] max-w-full -translate-x-1/2 rounded-full bg-[#22C55E]/10 blur-3xl"
         />
         <div className="relative mx-auto flex max-w-7xl flex-col gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <h2
               id="hizli-teklif"
-              className="text-2xl font-extrabold leading-[1.2] tracking-[-0.02em] text-white sm:text-3xl"
+              className="text-2xl font-extrabold leading-[1.2] tracking-[-0.02em] text-[#0E1612] sm:text-3xl"
             >
-              30 saniyede <span className="text-[#22C55E]">ücretsiz fiyat teklifi</span> alın.
+              30 saniyede <span className="text-[#15803D]">ücretsiz fiyat teklifi</span> alın.
             </h2>
-            <p className="text-sm leading-relaxed text-white/60">
+            <p className="text-sm leading-relaxed text-[#0E1612]/60">
               Bilgileri seçin, WhatsApp'tan anında dönüş yapalım.
             </p>
           </div>
