@@ -84,14 +84,20 @@ export function HomePage() {
           className="absolute inset-0 h-full w-full object-cover object-[60%_42%] sm:object-[center_42%]"
         />
 
-        {/* Editorial Scrim Overlays — keeps sky & truck bright and clear while foreground road holds high-contrast text */}
+        {/* Mobile-only full dark shadow overlay for crisp white text readability */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#0A100D]/75 via-[#0A100D]/30 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/65 via-black/60 to-[#0A100D] md:hidden"
+        />
+
+        {/* Editorial Scrim Overlays — keeps sky & truck bright and clear on desktop while foreground road holds high-contrast text */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 hidden h-32 bg-gradient-to-b from-[#0A100D]/75 via-[#0A100D]/30 to-transparent md:block"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-[#0A100D] via-[#0A100D]/80 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[56%] bg-gradient-to-t from-[#0A100D] via-[#0A100D]/80 to-transparent md:block"
         />
 
         {/* Hero Foreground — Anchored cleanly over the lower road band */}

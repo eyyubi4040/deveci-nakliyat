@@ -51,11 +51,10 @@ export function Navbar() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
         <div
-          className={`mx-auto flex h-16 sm:h-[70px] max-w-7xl items-center justify-between rounded-full border px-4 sm:px-6 transition-all duration-300 ${
-            useDarkSurface
-              ? "border-white/15 bg-[#0A100D]/65 text-white backdrop-blur-xl shadow-lg shadow-black/25"
-              : "border-black/10 bg-white/95 text-[#0E1612] backdrop-blur-xl shadow-lg shadow-black/5"
-          }`}
+          className={`mx-auto flex h-16 sm:h-[70px] max-w-7xl items-center justify-between rounded-full border px-4 sm:px-6 transition-all duration-300 ${useDarkSurface
+            ? "border-white/15 bg-[#0A100D]/65 text-white backdrop-blur-xl shadow-lg shadow-black/25"
+            : "border-black/10 bg-white/95 text-[#0E1612] backdrop-blur-xl shadow-lg shadow-black/5"
+            }`}
         >
           {/* Original Deveci Nakliyat Logo */}
           <Link
@@ -82,12 +81,11 @@ export function Navbar() {
                 end={item.to === "/"}
                 onClick={() => handleNavClick(item.to)}
                 className={({ isActive }) =>
-                  `relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
-                    isActive
-                      ? useDarkSurface
-                        ? "bg-white/15 text-white"
-                        : "bg-[#0E1612] text-white"
-                      : useDarkSurface
+                  `relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${isActive
+                    ? useDarkSurface
+                      ? "bg-white/15 text-white"
+                      : "bg-[#0E1612] text-white"
+                    : useDarkSurface
                       ? "text-white/80 hover:bg-white/10 hover:text-white"
                       : "text-[#0E1612]/75 hover:bg-black/5 hover:text-[#0E1612]"
                   }`
@@ -104,11 +102,10 @@ export function Navbar() {
               href={buildWhatsAppUrl("Merhaba Deveci Nakliyat, taşıma için fiyat teklifi almak istiyorum.")}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-all duration-200 active:scale-[0.98] ${
-                useDarkSurface
-                  ? "border border-white/15 bg-white/10 text-white hover:bg-white/20"
-                  : "border border-black/10 bg-[#F6F7F4] text-[#0E1612] hover:bg-black/10"
-              }`}
+              className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-all duration-200 active:scale-[0.98] ${useDarkSurface
+                ? "border border-white/15 bg-white/10 text-white hover:bg-white/20"
+                : "border border-black/10 bg-[#F6F7F4] text-[#0E1612] hover:bg-black/10"
+                }`}
             >
               <WhatsAppIcon className="h-[18px] w-[18px] text-[#25D366]" />
               <span>WhatsApp</span>
@@ -139,11 +136,10 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? "Menüyü kapat" : "Menüyü aç"}
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
-                useDarkSurface
-                  ? "border-white/20 bg-white/10 text-white"
-                  : "border-black/10 bg-black/5 text-[#0E1612]"
-              }`}
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${useDarkSurface
+                ? "border-white/20 bg-white/10 text-white"
+                : "border-black/10 bg-black/5 text-[#0E1612]"
+                }`}
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -178,10 +174,9 @@ export function Navbar() {
                     end={item.to === "/"}
                     onClick={() => handleNavClick(item.to)}
                     className={({ isActive }) =>
-                      `flex h-12 items-center justify-between rounded-2xl px-4 text-base font-semibold transition-colors ${
-                        isActive
-                          ? "bg-[#16A34A] text-white"
-                          : "text-white/85 hover:bg-white/10"
+                      `flex h-12 items-center justify-between rounded-2xl px-4 text-base font-semibold transition-colors ${isActive
+                        ? "bg-[#16A34A] text-white"
+                        : "text-white/85 hover:bg-white/10"
                       }`
                     }
                   >
