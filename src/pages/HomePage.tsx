@@ -62,6 +62,26 @@ const CRAFT_PHOTOS = [
     title: "Komple Sarılı Ev Yüklemesi",
     caption: "Uzun yola uygun sıkı ve temiz istif düzeni.",
   },
+  {
+    src: MEDIA.packingFullHomeRed,
+    title: "Komple Ev Kırmızı Patpat",
+    caption: "Beyaz eşya, dolap ve koltuklar tek tek kaplanıp etiketlenir.",
+  },
+  {
+    src: MEDIA.packingRoomBlue,
+    title: "Oda Oda Hazır Eşyalar",
+    caption: "Her oda mavi patpat ve streçle sarılıp yükleme sırasına dizilir.",
+  },
+  {
+    src: MEDIA.packingArmchairRed,
+    title: "Berjer & Vitrin Koruması",
+    caption: "Köşe darbelerine karşı çift kat ambalaj.",
+  },
+  {
+    src: MEDIA.loadingTruckFridge,
+    title: "Beyaz Eşya Sabitleme",
+    caption: "Buzdolabı streçle sarılıp kasa duvarına halatla sabitlenir.",
+  },
 ];
 
 const HOME_FAQ_JSONLD = {
@@ -180,7 +200,7 @@ export function HomePage() {
 
           {/* 3 Staggered Real Vertical Video Reels */}
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
-            {VIDEO_REELS.map((reel, idx) => (
+            {VIDEO_REELS.slice(0, 3).map((reel, idx) => (
               <motion.div
                 key={reel.id}
                 initial={{ opacity: 0, y: 24 }}
