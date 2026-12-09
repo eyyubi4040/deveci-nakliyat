@@ -91,7 +91,7 @@ export function WorkPage() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {VIDEO_REELS.map((reel) => (
                 <VideoReelCard
                   key={reel.id}
