@@ -135,7 +135,113 @@ export function HomePage() {
       </section>
 
       {/* =====================================================================
-          3. INTERACTIVE EDITORIAL SERVICE INDEX (Warm Stone — Non-Boxed!)
+          3. DARK FULL-BLEED "SAHA GERÇEKLİĞİ" — REAL VIDEOS & PACKING CRAFT
+         ===================================================================== */}
+      <section className="relative overflow-hidden bg-[#0A100D] pt-8 pb-20 text-white sm:pt-12 sm:pb-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-24 h-96 w-96 rounded-full bg-[#16A34A]/15 blur-[140px]"
+        />
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#22C55E]">
+                SAHADAN GERÇEK GÖRÜNTÜLER
+              </p>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-5xl">
+                Stok fotoğraf değil, kendi paketlememiz.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-white/70">
+                Eşyalarınızı nasıl sardığımızı, koltuk ve dolapları nasıl koruduğumuzu gerçek taşıma
+                videolarımızdan izleyin. Sesi açmak veya büyütmek için videolara dokunun.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 self-start md:self-end">
+              <a
+                href={CONTACT.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 text-sm font-semibold text-white transition-colors hover:border-[#E1306C] hover:bg-[#E1306C] hover:text-white"
+              >
+                <InstagramIcon className="h-4 w-4" />
+                <span>{CONTACT.instagramHandle}</span>
+              </a>
+              <Link
+                to="/calismalarimiz"
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#0A100D]"
+              >
+                <span>Tüm Fotoğraf &amp; Videolar</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+
+          {/* 3 Staggered Real Vertical Video Reels */}
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+            {VIDEO_REELS.map((reel, idx) => (
+              <motion.div
+                key={reel.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
+                className={idx === 1 ? "md:-translate-y-6" : ""}
+              >
+                <VideoReelCard
+                  reel={reel}
+                  onExpand={(r) =>
+                    setLightboxMedia({
+                      type: "video",
+                      src: r.src,
+                      poster: r.poster,
+                      title: r.title,
+                      caption: r.subtitle,
+                    })
+                  }
+                />
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Compact Real Packing Photo Mosaic Strip */}
+          <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {CRAFT_PHOTOS.map((photo, idx) => (
+              <motion.button
+                key={photo.title}
+                type="button"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                onClick={() =>
+                  setLightboxMedia({
+                    type: "image",
+                    src: photo.src,
+                    title: photo.title,
+                    caption: photo.caption,
+                  })
+                }
+                className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-[#121B16] text-left cursor-pointer"
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4">
+                  <p className="text-sm font-bold text-white">{photo.title}</p>
+                </div>
+              </motion.button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          4. INTERACTIVE EDITORIAL SERVICE INDEX (Warm Stone — Non-Boxed!)
          ===================================================================== */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -312,112 +418,6 @@ export function HomePage() {
                 <p className="mt-1 text-sm text-white/75">{activeService.tagline}</p>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          4. DARK FULL-BLEED "SAHA GERÇEKLİĞİ" — REAL VIDEOS & PACKING CRAFT
-         ===================================================================== */}
-      <section className="relative overflow-hidden bg-[#0A100D] py-20 text-white sm:py-28">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-24 h-96 w-96 rounded-full bg-[#16A34A]/15 blur-[140px]"
-        />
-
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#22C55E]">
-                SAHADAN GERÇEK GÖRÜNTÜLER
-              </p>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-5xl">
-                Stok fotoğraf değil, kendi paketlememiz.
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-white/70">
-                Eşyalarınızı nasıl sardığımızı, koltuk ve dolapları nasıl koruduğumuzu gerçek taşıma
-                videolarımızdan izleyin. Sesi açmak veya büyütmek için videolara dokunun.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5 self-start md:self-end">
-              <a
-                href={CONTACT.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 text-sm font-semibold text-white transition-colors hover:border-[#E1306C] hover:bg-[#E1306C] hover:text-white"
-              >
-                <InstagramIcon className="h-4 w-4" />
-                <span>{CONTACT.instagramHandle}</span>
-              </a>
-              <Link
-                to="/calismalarimiz"
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#0A100D]"
-              >
-                <span>Tüm Fotoğraf &amp; Videolar</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-
-          {/* 3 Staggered Real Vertical Video Reels */}
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
-            {VIDEO_REELS.map((reel, idx) => (
-              <motion.div
-                key={reel.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className={idx === 1 ? "md:-translate-y-6" : ""}
-              >
-                <VideoReelCard
-                  reel={reel}
-                  onExpand={(r) =>
-                    setLightboxMedia({
-                      type: "video",
-                      src: r.src,
-                      poster: r.poster,
-                      title: r.title,
-                      caption: r.subtitle,
-                    })
-                  }
-                />
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Compact Real Packing Photo Mosaic Strip */}
-          <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {CRAFT_PHOTOS.map((photo, idx) => (
-              <motion.button
-                key={photo.title}
-                type="button"
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.45, delay: idx * 0.06 }}
-                onClick={() =>
-                  setLightboxMedia({
-                    type: "image",
-                    src: photo.src,
-                    title: photo.title,
-                    caption: photo.caption,
-                  })
-                }
-                className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-[#121B16] text-left cursor-pointer"
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4">
-                  <p className="text-sm font-bold text-white">{photo.title}</p>
-                </div>
-              </motion.button>
-            ))}
           </div>
         </div>
       </section>
