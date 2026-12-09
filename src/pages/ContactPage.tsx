@@ -226,7 +226,7 @@ export function ContactPage() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 onBlur={(e) => syncFieldAria(e.target)}
-                placeholder="Örn: Ahmet Yılmaz"
+                placeholder="Örn: Mehmet Kaya"
                 className="field-input h-12 rounded-xl border border-black/15 bg-[#F6F7F4] px-4 text-sm font-medium text-[#0E1612] outline-none transition-colors focus:border-[#16A34A] focus:bg-white"
               />
               <div
