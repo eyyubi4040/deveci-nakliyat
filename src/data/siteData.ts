@@ -26,7 +26,9 @@ export const CONTACT = {
   whatsappNumber: "905415680040",
   city: "Kırşehir",
   plate: "40 ACV 697",
-  address: "Kırşehir Merkez — Tüm İlçeler ve 81 İl",
+  address: "Bağbaşı Mah. Muharrem Ertaş Cad. TOKİ C2-5 No:6 G İç Kapı No:12 Merkez / Kırşehir",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Ba%C4%9Fba%C5%9F%C4%B1+Mahallesi+Muharrem+Erta%C5%9F+Caddesi+TOK%C4%B0+C2+5+Merkez+K%C4%B1r%C5%9Fehir",
   workingHours: "Haftanın 7 Günü • 07:00 – 23:00",
 } as const;
 

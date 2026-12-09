@@ -112,7 +112,14 @@ export function Footer() {
               <div className="space-y-3 text-sm text-white/75">
                 <p className="flex items-start gap-2.5">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#22C55E]" />
-                  <span>{CONTACT.address}</span>
+                  <a
+                    href={CONTACT.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
+                    {CONTACT.address}
+                  </a>
                 </p>
                 <p className="flex items-start gap-2.5">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#22C55E]" />

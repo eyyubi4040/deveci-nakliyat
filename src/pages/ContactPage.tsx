@@ -141,18 +141,23 @@ export function ContactPage() {
             </div>
           </a>
 
-          <div className="flex items-center gap-4 rounded-3xl border border-black/10 bg-white p-6">
+          <a
+            href={CONTACT.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 rounded-3xl border border-black/10 bg-white p-6 transition-transform hover:-translate-y-0.5 hover:border-[#16A34A]"
+          >
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-black/5 text-[#0E1612]">
               <MapPin className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs font-medium text-[#0E1612]/55">Hizmet Bölgesi</p>
-              <p className="text-sm font-bold text-[#0E1612]">{CONTACT.address}</p>
-              <p className="mt-0.5 flex items-center gap-1 text-xs text-[#15803D]">
+              <p className="text-xs font-medium text-[#0E1612]/55">Adres (Haritada Aç)</p>
+              <p className="text-sm font-bold leading-snug text-[#0E1612]">{CONTACT.address}</p>
+              <p className="mt-1 flex items-center gap-1 text-xs text-[#15803D]">
                 <Clock className="h-3 w-3" /> {CONTACT.workingHours}
               </p>
             </div>
-          </div>
+          </a>
         </div>
 
         {/* Interactive Quote Form */}
