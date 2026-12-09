@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { ALL_CITIES, CONTACT, buildWhatsAppUrl } from "../data/siteData";
 import { WhatsAppIcon } from "../components/WhatsAppIcon";
+import { InstagramIcon } from "../components/InstagramIcon";
 import { SeoHead } from "../components/SeoHead";
 
 const SERVICE_OPTIONS = [
@@ -119,7 +120,7 @@ export function ContactPage() {
         </div>
 
         {/* Direct Contact Strip */}
-        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <a
             href={CONTACT.phoneTel}
             className="flex items-center gap-4 rounded-3xl border border-black/10 bg-[#0A100D] p-6 text-white transition-transform hover:-translate-y-0.5"
@@ -129,7 +130,7 @@ export function ContactPage() {
             </div>
             <div>
               <p className="text-xs font-medium text-white/60">7/24 Direkt Telefon</p>
-              <p className="font-mono text-xl font-bold text-white">{CONTACT.phoneDisplay}</p>
+              <p className="font-mono text-lg font-bold text-white">{CONTACT.phoneDisplay}</p>
             </div>
           </a>
 
@@ -144,7 +145,22 @@ export function ContactPage() {
             </div>
             <div>
               <p className="text-xs font-medium text-[#0E1612]/55">WhatsApp Hızlı Hat</p>
-              <p className="text-lg font-extrabold text-[#0E1612]">Fotoğraf At, Fiyat Al</p>
+              <p className="text-base font-extrabold text-[#0E1612]">Fotoğraf At, Fiyat Al</p>
+            </div>
+          </a>
+
+          <a
+            href={CONTACT.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 rounded-3xl border border-black/10 bg-white p-6 transition-transform hover:-translate-y-0.5 hover:border-[#E1306C]"
+          >
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E1306C]/10 text-[#E1306C]">
+              <InstagramIcon className="h-6 w-6" />
+            </div>
+            <div>
+              <p className="text-xs font-medium text-[#0E1612]/55">Instagram</p>
+              <p className="text-base font-extrabold text-[#0E1612]">{CONTACT.instagramHandle}</p>
             </div>
           </a>
 
@@ -159,8 +175,8 @@ export function ContactPage() {
             </div>
             <div>
               <p className="text-xs font-medium text-[#0E1612]/55">Adres (Haritada Aç)</p>
-              <p className="text-sm font-bold leading-snug text-[#0E1612]">{CONTACT.address}</p>
-              <p className="mt-1 flex items-center gap-1 text-xs text-[#15803D]">
+              <p className="text-xs font-bold leading-snug text-[#0E1612]">{CONTACT.address}</p>
+              <p className="mt-1 flex items-center gap-1 text-[11px] text-[#15803D]">
                 <Clock className="h-3 w-3" /> {CONTACT.workingHours}
               </p>
             </div>

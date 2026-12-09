@@ -3,6 +3,7 @@ import { Phone, MapPin, Clock, ArrowUpRight } from "lucide-react";
 import { CONTACT, MEDIA, buildWhatsAppUrl } from "../data/siteData";
 import { KIRSEHIR_DISTRICTS, SURROUNDING_PROVINCES } from "../data/regionsData";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { InstagramIcon } from "./InstagramIcon";
 
 export function Footer() {
   return (
@@ -130,6 +131,17 @@ export function Footer() {
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#22C55E]" />
                   <a href={CONTACT.phoneTel} className="font-mono font-semibold text-white hover:text-[#22C55E]">
                     {CONTACT.phoneDisplay}
+                  </a>
+                </p>
+                <p className="flex items-start gap-2.5">
+                  <InstagramIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#22C55E]" />
+                  <a
+                    href={CONTACT.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-white hover:text-[#22C55E] transition-colors"
+                  >
+                    {CONTACT.instagramHandle}
                   </a>
                 </p>
               </div>

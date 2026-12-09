@@ -27,6 +27,8 @@ export const CONTACT = {
   phoneDisplay: "0541 568 00 40",
   phoneTel: "tel:+905415680040",
   whatsappNumber: "905415680040",
+  instagramUrl: "https://www.instagram.com/deveci40_nakliyat/",
+  instagramHandle: "@deveci40_nakliyat",
   city: "Kırşehir",
   plate: "40 ACV 697",
   address: "Bağbaşı Mah. Muharrem Ertaş Cad. TOKİ C2-5 No:6 G İç Kapı No:12 Merkez / Kırşehir",

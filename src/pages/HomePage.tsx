@@ -26,6 +26,7 @@ import { QuoteBar } from "../components/QuoteBar";
 import { VideoReelCard } from "../components/VideoReelCard";
 import { LightboxDialog, type LightboxMedia } from "../components/LightboxDialog";
 import { WhatsAppIcon } from "../components/WhatsAppIcon";
+import { InstagramIcon } from "../components/InstagramIcon";
 import { SeoHead } from "../components/SeoHead";
 import { KIRSEHIR_DISTRICTS, SURROUNDING_PROVINCES } from "../data/regionsData";
 
@@ -484,13 +485,24 @@ export function HomePage() {
               </p>
             </div>
 
-            <Link
-              to="/calismalarimiz"
-              className="inline-flex h-12 items-center gap-2 self-start rounded-full border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#0A100D] md:self-end"
-            >
-              <span>Tüm Fotoğraf & Videolar</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-2.5 self-start md:self-end">
+              <a
+                href={CONTACT.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 text-sm font-semibold text-white transition-colors hover:border-[#E1306C] hover:bg-[#E1306C] hover:text-white"
+              >
+                <InstagramIcon className="h-4 w-4" />
+                <span>{CONTACT.instagramHandle}</span>
+              </a>
+              <Link
+                to="/calismalarimiz"
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#0A100D]"
+              >
+                <span>Tüm Fotoğraf &amp; Videolar</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
 
           {/* 3 Staggered Real Vertical Video Reels */}

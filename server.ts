@@ -65,6 +65,7 @@ function buildBusinessJsonLd(baseUrl: string, extraAreas: string[] = []): Record
     logo: LOGO_IMAGE,
     image: HERO_IMAGE,
     telephone: "+905415680040",
+    sameAs: ["https://www.instagram.com/deveci40_nakliyat/"],
     priceRange: "₺₺",
     address: {
       "@type": "PostalAddress",
