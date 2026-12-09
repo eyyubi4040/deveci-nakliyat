@@ -1,0 +1,174 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { motion } from "framer-motion";
+import { Check, MessageCircle, Phone, ShieldCheck, Wrench, PackageCheck } from "lucide-react";
+import { CONTACT, SERVICES, buildWhatsAppUrl } from "../data/siteData";
+
+const STANDARD_INCLUDED = [
+  {
+    icon: PackageCheck,
+    title: "Çift Kat Patpat & Streç",
+    text: "Koltuk, beyaz eşya, TV ve ahşap mobilyalar önce hava kabarcıklı patpat, ardından kalın streç filmle sarılır.",
+  },
+  {
+    icon: Wrench,
+    title: "Marangozlu Söküm & Kurulum",
+    text: "Gardırop, baza, yemek masası ve konsollarınız ekibimizce sökülür, yeni adresinizde eksiksiz kurulur.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Sigortalı & Sabit Fiyat",
+    text: "Taşıma öncesi net fiyat belirlenir; eşyalarınız kapalı çelik kasa araçlarımızda sigorta güvencesiyle taşınır.",
+  },
+];
+
+export function ServicesPage() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const target = document.getElementById(location.hash.replace("#", ""));
+      if (target) {
+        setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+      }
+    }
+  }, [location.hash]);
+
+  return (
+    <div className="bg-[#F6F7F4] pt-28 pb-20 sm:pt-36 sm:pb-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Editorial Page Header */}
+        <div className="max-w-3xl">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#15803D]">
+            HİZMETLERİMİZ
+          </p>
+          <h1 className="mt-3 text-4xl font-extrabold tracking-[-0.03em] text-[#0E1612] sm:text-6xl">
+            Sadece uzman olduğumuz dört alanda taşıyoruz.
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-[#0E1612]/70 sm:text-lg">
+            Kırşehir merkezli olarak evden eve, ilden ile, dış cephe asansörlü ve ofis
+            taşımacılığında temiz, planlı ve hasarsız hizmet sunuyoruz.
+          </p>
+        </div>
+
+        {/* Quick Anchor Pills */}
+        <div className="mt-8 flex flex-wrap gap-2">
+          {SERVICES.map((s) => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-black/15 bg-white px-4 text-sm font-semibold text-[#0E1612] transition-colors hover:border-[#16A34A] hover:bg-[#0A100D] hover:text-white"
+            >
+              <span className="font-mono text-xs text-[#16A34A]">{s.number}</span>
+              <span>{s.shortTitle}</span>
+            </a>
+          ))}
+        </div>
+
+        {/* Services Editorial Bands (No repetitive boxy split cards — full-width editorial banners!) */}
+        <div className="mt-14 space-y-10">
+          {SERVICES.map((service, idx) => (
+            <motion.article
+              key={service.id}
+              id={service.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.45, delay: idx * 0.05 }}
+              className="scroll-mt-28 overflow-hidden rounded-[2rem] border border-black/10 bg-white shadow-sm"
+            >
+              {/* Top Panoramic Banner Image */}
+              <div className="relative h-64 sm:h-80 w-full overflow-hidden bg-[#0A100D]">
+                <img
+                  src={service.image}
+                  alt={service.imageAlt}
+                  loading={idx === 0 ? undefined : "lazy"}
+                  fetchPriority={idx === 0 ? "high" : undefined}
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A100D]/85 via-[#0A100D]/20 to-transparent" />
+                <div className="absolute inset-x-6 bottom-6 flex flex-wrap items-end justify-between gap-4 text-white sm:inset-x-10">
+                  <div>
+                    <span className="font-mono text-xs font-semibold tracking-widest text-[#22C55E]">
+                      HİZMET {service.number} • {service.badge.toUpperCase()}
+                    </span>
+                    <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-4xl">
+                      {service.title}
+                    </h2>
+                  </div>
+                </div>
+              </div>
+
+              {/* Content Body */}
+              <div className="grid grid-cols-1 gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
+                <div className="lg:col-span-7 space-y-4">
+                  <p className="text-lg font-bold text-[#0E1612]">{service.tagline}</p>
+                  <p className="text-sm leading-relaxed text-[#0E1612]/75 sm:text-base">
+                    {service.description}
+                  </p>
+                </div>
+
+                <div className="lg:col-span-5 space-y-6 rounded-2xl bg-[#F6F7F4] p-6">
+                  <ul className="space-y-3">
+                    {service.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm font-medium text-[#0E1612]">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap gap-2.5 pt-2">
+                    <a
+                      href={buildWhatsAppUrl(
+                        `Merhaba Deveci Nakliyat, ${service.title} hizmeti için fiyat teklifi almak istiyorum.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 text-sm font-bold text-white transition-colors hover:bg-[#15803D]"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      <span>WhatsApp Teklif</span>
+                    </a>
+                    <a
+                      href={CONTACT.phoneTel}
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-black/15 bg-white px-4 text-sm font-bold text-[#0E1612] hover:bg-black/5"
+                    >
+                      <Phone className="h-4 w-4 text-[#16A34A]" />
+                      <span>Ara</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+
+        {/* Standard Included Band */}
+        <div className="mt-16 rounded-[2rem] bg-[#0A100D] p-8 text-white sm:p-12">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#22C55E]">
+            HER TAŞIMADA STANDART
+          </p>
+          <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-4xl">
+            Ayrı ayrı ücret istemiyoruz, hepsi işimizin parçası.
+          </h2>
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {STANDARD_INCLUDED.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-6"
+                >
+                  <Icon className="h-6 w-6 text-[#22C55E]" />
+                  <h3 className="mt-4 text-lg font-bold text-white">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">{item.text}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

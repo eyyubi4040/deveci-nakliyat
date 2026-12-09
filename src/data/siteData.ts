@@ -1,0 +1,354 @@
+const GCS_BASE = "https://storage.googleapis.com/eycodex/deveci-nakliyat/media";
+
+export const MEDIA = {
+  logo: `${GCS_BASE}/logo.png`,
+  fleetHero: `${GCS_BASE}/fleet-hero.jpg`,
+  fleetClean: `${GCS_BASE}/fleet-clean.jpg`,
+  fleetRear: `${GCS_BASE}/fleet-rear-40.jpg`,
+  packingLivingroom: `${GCS_BASE}/packing-livingroom.jpg`,
+  packingBlue: `${GCS_BASE}/packing-blue.jpg`,
+  packingCabinet: `${GCS_BASE}/packing-cabinet.jpg`,
+  packingRedDetail: `${GCS_BASE}/packing-red-detail.jpg`,
+  loadingTruck1: `${GCS_BASE}/loading-truck-1.jpg`,
+  loadingTruck2: `${GCS_BASE}/loading-truck-2.jpg`,
+  loadingTruck3: `${GCS_BASE}/loading-truck-3.jpg`,
+  videoWrapping: `${GCS_BASE}/video-wrapping-action.mp4`,
+  videoSalon: `${GCS_BASE}/video-salon-ready.mp4`,
+  videoRoom: `${GCS_BASE}/video-room-tour.mp4`,
+} as const;
+
+export const CONTACT = {
+  brandName: "Kırşehir Deveci Nakliyat",
+  shortName: "Deveci Nakliyat",
+  phoneDisplay: "0541 568 00 40",
+  phoneTel: "tel:+905415680040",
+  whatsappNumber: "905415680040",
+  city: "Kırşehir",
+  plate: "40 ACV 697",
+  address: "Kırşehir Merkez — Tüm İlçeler ve 81 İl",
+  workingHours: "Haftanın 7 Günü • 07:00 – 23:00",
+} as const;
+
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export interface ServiceItem {
+  id: string;
+  number: string;
+  title: string;
+  shortTitle: string;
+  tagline: string;
+  description: string;
+  highlights: string[];
+  image: string;
+  imageAlt: string;
+  badge: string;
+}
+
+export const SERVICES: ServiceItem[] = [
+  {
+    id: "evden-eve",
+    number: "01",
+    title: "Evden Eve Nakliyat",
+    shortTitle: "Evden Eve",
+    tagline: "Kırşehir merkez ve ilçelerinde eksiksiz, çiziksiz ev taşıma.",
+    description:
+      "Koltuk takımınızdan beyaz eşyanıza, gardırobunuzdan cam vitrininize kadar her parça kalın hava kabarcıklı patpat ve streç filmle iki kat sarılır. Mobilyalarınız marangoz ekibimizce sökülüp yeni evinizde tek tek kurulur.",
+    highlights: [
+      "Çift kat kırmızı & mavi patpat ambalaj",
+      "Usta marangozlu gardırop ve mobilya montajı",
+      "Beyaz eşya söküm ve bağlantı hazırlığı",
+      "Kapalı çelik kasa, temiz ve darbe emici araç içi",
+    ],
+    image: MEDIA.packingLivingroom,
+    imageAlt: "Kırşehir Deveci Nakliyat evden eve taşımacılıkta çift kat sarılmış salon takımı",
+    badge: "Kırşehir İçi Aynı Gün",
+  },
+  {
+    id: "ilden-ile",
+    number: "02",
+    title: "İlden İle Taşımacılık",
+    shortTitle: "İlden İle",
+    tagline: "Kırşehir çıkışlı Türkiye'nin 81 iline sigortalı ve planlı seferler.",
+    description:
+      "Ankara, İstanbul, İzmir, Kayseri, Konya, Antalya başta olmak üzere tüm illere doğrudan kapalı kasa araçlarımızla taşırız. Uzun yolda sarsıntıya karşı eşyalarınız araç içine özel bağlama ve istif düzeniyle yerleştirilir.",
+    highlights: [
+      "81 ile doğrudan, aktarmasız ev taşıma",
+      "Taşıma öncesi net ve sabit fiyat sözleşmesi",
+      "Uzun yol sarsıntısına karşı özel araç içi istifleme",
+      "Tam araç veya ekonomik parça eşya seçeneği",
+    ],
+    image: MEDIA.fleetClean,
+    imageAlt: "Kırşehir Deveci Nakliyat şehirler arası kapalı kasa nakliye kamyonu",
+    badge: "81 İl Sigortalı",
+  },
+  {
+    id: "asansorlu",
+    number: "03",
+    title: "Asansörlü Taşımacılık",
+    shortTitle: "Asansörlü",
+    tagline: "Yüksek katlarda merdivene değmeden, hızlı ve güvenli taşıma.",
+    description:
+      "Dar apartman merdivenlerinde eşyaların duvarlara sürtmesi ve bina içi asansör yasakları artık sorun değil. Dış cephe mobil asansörümüz balkondan ya da geniş pencereden eşyalarınızı dakikalar içinde güvenle indirip çıkarır.",
+    highlights: [
+      "Yüksek katlara ulaşan modern dış cephe asansörü",
+      "Duvar, kapı ve mobilya köşelerinde sıfır sürtünme",
+      "Taşıma süresini yarıya indiren hızlı operasyon",
+      "Site ve apartman yönetimleriyle tam uyum",
+    ],
+    image: MEDIA.fleetHero,
+    imageAlt: "Kırşehir Deveci Nakliyat asansörlü evden eve nakliye aracı",
+    badge: "Yüksek Kat Çözümü",
+  },
+  {
+    id: "ofis-tasima",
+    number: "04",
+    title: "Ofis & İşyeri Taşımacılığı",
+    shortTitle: "Ofis Taşıma",
+    tagline: "İş akışınız aksamadan, düzenli ve planlı ofis nakliyesi.",
+    description:
+      "Çalışma masaları, arşiv klasörleri, yazıcı ve bilgisayar ekipmanlarınız oda ve birim bazlı etiketlenerek paketlenir. İsterseniz hafta sonu veya mesai dışı saatlerde taşır, pazartesi sabahı işinize hazır teslim ederiz.",
+    highlights: [
+      "Birim ve masa bazlı numaralı paketleme düzeni",
+      "Bilgisayar, ekran ve ofis elektroniğine özel koruma",
+      "Hafta sonu ve mesai dışı esnek taşıma planı",
+      "Toplantı masası ve ofis dolaplarının yerinde kurulumu",
+    ],
+    image: MEDIA.packingCabinet,
+    imageAlt: "Kırşehir Deveci Nakliyat ofis ve dolap ambalajlama çalışması",
+    badge: "Sıfır İş Kaybı",
+  },
+];
+
+export interface VideoReelItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  tag: string;
+  src: string;
+  poster: string;
+}
+
+export const VIDEO_REELS: VideoReelItem[] = [
+  {
+    id: "wrapping-action",
+    title: "Yerinde Çift Kat Ambalaj",
+    subtitle: "Sandalyeden koltuk takımına her parça patpat + streç ile sarılır.",
+    tag: "Canlı Paketleme",
+    src: MEDIA.videoWrapping,
+    poster: MEDIA.packingLivingroom,
+  },
+  {
+    id: "salon-ready",
+    title: "Salon & Tablo Koruması",
+    subtitle: "Cam tablolar ve hassas mobilyalar köşe korumalı olarak hazırlanır.",
+    tag: "Evden Eve",
+    src: MEDIA.videoSalon,
+    poster: MEDIA.packingRedDetail,
+  },
+  {
+    id: "room-tour",
+    title: "Taşınmaya Hazır Oda Düzeni",
+    subtitle: "Yükleme öncesi tüm mobilyalar eksiksiz sarılarak kontrol edilir.",
+    tag: "Saha Gerçekliği",
+    src: MEDIA.videoRoom,
+    poster: MEDIA.packingBlue,
+  },
+];
+
+export interface GalleryItem {
+  id: string;
+  title: string;
+  category: "paketleme" | "arac";
+  categoryLabel: string;
+  src: string;
+  aspect: "landscape" | "portrait" | "square";
+  caption: string;
+}
+
+export const GALLERY_PHOTOS: GalleryItem[] = [
+  {
+    id: "fleet-hero",
+    title: "Deveci Nakliyat Ana Filo Aracı",
+    category: "arac",
+    categoryLabel: "Araç & İstifleme",
+    src: MEDIA.fleetHero,
+    aspect: "landscape",
+    caption: "Kırşehir içi ve 81 il seferlerinde kullanılan kapalı çelik kasa aracımız.",
+  },
+  {
+    id: "packing-livingroom",
+    title: "Salon Takımı Çift Kat Sarım",
+    category: "paketleme",
+    categoryLabel: "Paketleme",
+    src: MEDIA.packingLivingroom,
+    aspect: "portrait",
+    caption: "Koltuk ve kanepeler kalın kırmızı patpat ve streç film ile tozsuz taşınır.",
+  },
+  {
+    id: "loading-truck-1",
+    title: "Araç İçi Düzenli İstifleme",
+    category: "arac",
+    categoryLabel: "Araç & İstifleme",
+    src: MEDIA.loadingTruck1,
+    aspect: "portrait",
+    caption: "Yükleme sırasında eşyaların birbirine temas edip zarar görmemesi için dengeli dizilim.",
+  },
+  {
+    id: "packing-blue",
+    title: "Mavi Patpat & Streç Koruma",
+    category: "paketleme",
+    categoryLabel: "Paketleme",
+    src: MEDIA.packingBlue,
+    aspect: "square",
+    caption: "Oturma grubu ve modüler parçaların tüm yüzeyleri darbe emici katmanla kaplanır.",
+  },
+  {
+    id: "fleet-rear",
+    title: "40 Plaka Kırşehir Özmal Aracımız",
+    category: "arac",
+    categoryLabel: "Araç & İstifleme",
+    src: MEDIA.fleetRear,
+    aspect: "portrait",
+    caption: "40 ACV 697 — Kırşehir merkezli kendi özmal kapalı kasa aracımız.",
+  },
+  {
+    id: "packing-cabinet",
+    title: "Mobilya & Dolap Ambalajı",
+    category: "paketleme",
+    categoryLabel: "Paketleme",
+    src: MEDIA.packingCabinet,
+    aspect: "portrait",
+    caption: "Ahşap ve metal detaylı dolaplar çizilmeye karşı komple sarılır.",
+  },
+  {
+    id: "fleet-clean",
+    title: "Şehirler Arası Kapalı Kasa",
+    category: "arac",
+    categoryLabel: "Araç & İstifleme",
+    src: MEDIA.fleetClean,
+    aspect: "landscape",
+    caption: "Yağmur, toz ve yol sarsıntısına karşı yalıtımlı kapalı kasa araçlarımız.",
+  },
+  {
+    id: "loading-truck-2",
+    title: "İlden İle Uzun Yol Yüklemesi",
+    category: "arac",
+    categoryLabel: "Araç & İstifleme",
+    src: MEDIA.loadingTruck2,
+    aspect: "portrait",
+    caption: "Uzun mesafeli ilden ile taşımalarda sıkı ve güvenli araç içi yerleşim.",
+  },
+  {
+    id: "loading-truck-3",
+    title: "Komple Sarılı Ev Eşyası Yüklemesi",
+    category: "arac",
+    categoryLabel: "Araç & İstifleme",
+    src: MEDIA.loadingTruck3,
+    aspect: "portrait",
+    caption: "Halılardan koltuklara kadar her eşya temiz şekilde istiflenir.",
+  },
+];
+
+export const PROCESS_STEPS = [
+  {
+    step: "01",
+    title: "Hızlı Keşif & Net Fiyat",
+    description:
+      "Telefon veya WhatsApp üzerinden evinizin oda sayısını, kat bilgilerini ve rotayı paylaşın; sürprizsiz sabit fiyatınızı dakikalar içinde alın.",
+  },
+  {
+    step: "02",
+    title: "Çift Kat Patpat Ambalaj",
+    description:
+      "Taşıma günü ekibimiz tüm mobilya, beyaz eşya ve koltuklarınızı kırmızı-mavi hava kabarcıklı patpat ve streç filmle özenle sarar.",
+  },
+  {
+    step: "03",
+    title: "Asansörlü & Güvenli Yükleme",
+    description:
+      "Yüksek katlarda dış cephe mobil asansörümüz kurulur; eşyalarınız duvarlara ve dar merdivenlere değmeden kapalı kasa aracımıza istiflenir.",
+  },
+  {
+    step: "04",
+    title: "Yeni Adreste Montaj & Teslim",
+    description:
+      "Yeni evinizde veya ofisinizde tüm eşyalar istediğiniz odalara yerleştirilir, sökülen mobilyalar marangozumuzca yeniden kurulup teslim edilir.",
+  },
+];
+
+export const POPULAR_ROUTES = [
+  { city: "Kırşehir İçi", km: "Aynı Gün", tag: "Merkez & İlçeler" },
+  { city: "Ankara", km: "185 km", tag: "Haftalık Düzenli" },
+  { city: "Kayseri", km: "135 km", tag: "Aynı Gün Teslim" },
+  { city: "Nevşehir", km: "90 km", tag: "Aynı Gün Teslim" },
+  { city: "Konya", km: "225 km", tag: "Sigortalı Sefer" },
+  { city: "İstanbul", km: "635 km", tag: "Doğrudan Sefer" },
+  { city: "İzmir", km: "760 km", tag: "Doğrudan Sefer" },
+  { city: "Antalya", km: "545 km", tag: "Doğrudan Sefer" },
+  { city: "Eskişehir", km: "415 km", tag: "Doğrudan Sefer" },
+  { city: "Bursa", km: "565 km", tag: "Doğrudan Sefer" },
+];
+
+export const ALL_CITIES = [
+  "Kırşehir İçi (Merkez & İlçeler)",
+  "Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Aksaray", "Amasya", "Ankara",
+  "Antalya", "Ardahan", "Artvin", "Aydın", "Balıkesir", "Bartın", "Batman",
+  "Bayburt", "Bilecik", "Bingöl", "Bitlis", "Bolu", "Burdur", "Bursa",
+  "Çanakkale", "Çankırı", "Çorum", "Denizli", "Diyarbakır", "Düzce", "Edirne",
+  "Elazığ", "Erzincan", "Erzurum", "Eskişehir", "Gaziantep", "Giresun", "Gümüşhane",
+  "Hakkari", "Hatay", "Iğdır", "Isparta", "İstanbul", "İzmir", "Kahramanmaraş",
+  "Karabük", "Karaman", "Kars", "Kastamonu", "Kayseri", "Kırıkkale", "Kırklareli",
+  "Kırşehir", "Kilis", "Kocaeli", "Konya", "Kütahya", "Malatya", "Manisa",
+  "Mardin", "Mersin", "Muğla", "Muş", "Nevşehir", "Niğde", "Ordu", "Osmaniye",
+  "Rize", "Sakarya", "Samsun", "Şanlıurfa", "Siirt", "Sinop", "Şırnak", "Sivas",
+  "Tekirdağ", "Tokat", "Trabzon", "Tunceli", "Uşak", "Van", "Yalova", "Yozgat",
+  "Zonguldak",
+];
+
+export const TESTIMONIALS = [
+  {
+    name: "Mustafa Karahan",
+    route: "Kırşehir → Ankara (3+1 Ev Taşıma)",
+    text: "Kırşehir Aşıkpaşa'daki 7. kattaki evimizi dış cephe asansörüyle tek çizik olmadan indirip Ankara'ya taşıdılar. Gardırop ve yemek masasını kusursuz kurdular, anlaştığımız fiyattan tek kuruş fazla istemediler.",
+  },
+  {
+    name: "Selin Yılmaz",
+    route: "Kırşehir Merkez İçi (Asansörlü Taşıma)",
+    text: "Koltukları ve cam vitrinleri çift kat patpatla sardıklarını görünce içim çok rahatladı. Sabah 08:30'da geldiler, öğleden sonra yeni evimize yerleşmiştik bile. Ekip son derece saygılı ve pratik.",
+  },
+  {
+    name: "Av. Hakan Demir",
+    route: "Kırşehir Ofis Taşımacılığı",
+    text: "Hukuk büromuzun tüm arşiv dosyalarını, masalarını ve bilgisayarlarını cumartesi günü taşıdık. Pazartesi sabahı hiçbir eksiğimiz olmadan çalışmaya devam ettik. Gönül rahatlığıyla tavsiye ederim.",
+  },
+];
+
+export const FAQS = [
+  {
+    question: "Anlaştığımız fiyata taşıma günü ekstra ücret eklenir mi?",
+    answer:
+      "Hayır. Taşıma öncesi eşya yoğunluğu, kat sayısı ve mesafeyi netleştirip sabit fiyat belirliyoruz. Verdiğiniz bilgiler doğru olduğu sürece kapıda sürpriz ek ücret çıkmaz.",
+  },
+  {
+    question: "Mobilyalarımızı ve beyaz eşyalarımızı siz mi söküp takıyorsunuz?",
+    answer:
+      "Evet. Gardırop, yatak bazası, yemek masası ve TV ünitesi gibi tüm mobilyalar marangozlu ekibimiz tarafından sökülür, ambalajlanır ve yeni adresinizde tekrar kurulur.",
+  },
+  {
+    question: "Dış cephe mobil asansör kaçıncı kata kadar ulaşabiliyor?",
+    answer:
+      "Mobil dış cephe asansörlerimiz binanın cephe ve park durumuna göre yüksek katlara kadar güvenle ulaşır. Ekspertiz sırasında binanızın konumu kontrol edilerek uygun asansör yönlendirilir.",
+  },
+  {
+    question: "Kırşehir'den başka illere veya başka illerden Kırşehir'e taşıma yapıyor musunuz?",
+    answer:
+      "Evet. Kırşehir merkezli olarak hem Kırşehir'den 81 ile hem de diğer illerden Kırşehir'e evden eve, ofis ve parça eşya taşımacılığı yapıyoruz.",
+  },
+  {
+    question: "Eşyalar taşınırken zarar görürse ne olur?",
+    answer:
+      "Tüm taşımalarımızda çift kat patpat ambalaj ile hasar riskini en aza indiriyoruz; buna ek olarak eşyalarınız taşıma sigortası güvencesi altında taşınır.",
+  },
+];
