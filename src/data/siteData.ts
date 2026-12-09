@@ -62,7 +62,7 @@ export const SERVICES: ServiceItem[] = [
       "Kapalı çelik kasa, temiz ve darbe emici araç içi",
     ],
     image: MEDIA.packingLivingroom,
-    imageAlt: "Kırşehir Deveci Nakliyat evden eve taşımacılıkta çift kat sarılmış salon takımı",
+    imageAlt: "Kırşehir Deveci Nakliyat evden eve taşımacılıkta 3 kat sarılmış salon takımı",
     badge: "Kırşehir İçi Aynı Gün",
   },
   {
