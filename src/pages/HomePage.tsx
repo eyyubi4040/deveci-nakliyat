@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   Check,
   ChevronDown,
-  MessageCircle,
   Phone,
   ShieldCheck,
   Sparkles,
@@ -26,13 +25,14 @@ import {
 import { QuoteBar } from "../components/QuoteBar";
 import { VideoReelCard } from "../components/VideoReelCard";
 import { LightboxDialog, type LightboxMedia } from "../components/LightboxDialog";
+import { WhatsAppIcon } from "../components/WhatsAppIcon";
 
 const MARQUEE_ITEMS = [
   "EVDEN EVE NAKLİYAT",
   "İLDEN İLE 81 İL",
   "DIŞ CEPHE MOBİL ASANSÖR",
   "OFİS & İŞYERİ TAŞIMA",
-  "ÇİFT KAT PATPAT AMBALAJ",
+  "3 KAT PATPAT AMBALAJ",
   "MARANGOZLU SÖKÜM & KURULUM",
   "SABİT FİYAT SÖZÜ",
   `KIRŞEHİR ÖZMAL ARAÇ (${CONTACT.plate})`,
@@ -41,7 +41,7 @@ const MARQUEE_ITEMS = [
 const CRAFT_PHOTOS = [
   {
     src: MEDIA.packingLivingroom,
-    title: "Salon Takımı Çift Kat Sarım",
+    title: "Salon Takımı 3 Kat Sarım",
     caption: "Koltuk ve kanepeler kalın kırmızı patpat ve streç film ile sarılır.",
   },
   {
@@ -71,79 +71,76 @@ export function HomePage() {
   return (
     <div className="bg-[#F6F7F4] text-[#0E1612]">
       {/* =====================================================================
-          1. FULL-BLEED CINEMA HERO (No split left-text / right-box layout!)
+          1. FULL-BLEED CINEMA HERO (Pulled-back crisp full truck + editorial dock)
          ===================================================================== */}
-      <section className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#0A100D] pt-28 pb-8 sm:pb-12">
-        {/* Full-bleed hero photograph (LCP optimized) */}
-        <img
-          src={MEDIA.fleetHero}
-          alt="Kırşehir Deveci Nakliyat evden eve, asansörlü ve şehirler arası nakliye aracı"
-          fetchPriority="high"
-          width={1672}
-          height={941}
-          className="absolute inset-0 h-full w-full object-cover object-center sm:object-[center_35%] scale-[1.01]"
-        />
-
-        {/* Editorial Scrim Overlays for crystal legibility while keeping truck vivid */}
+      <section className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#070C09] pt-24 sm:pt-28 pb-8 sm:pb-10">
+        {/* Subtle studio emerald ambient light behind truck */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#0A100D]/75 via-[#0A100D]/35 to-[#0A100D]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#0A100D] via-[#0A100D]/85 to-transparent"
+          className="pointer-events-none absolute top-16 left-1/2 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-[#16A34A]/18 blur-[150px]"
         />
 
-        {/* Hero Foreground */}
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl space-y-5">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-black/45 px-4 py-1.5 text-xs font-semibold tracking-wide text-white/90 backdrop-blur-md"
-            >
-              <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
-              <span>KIRŞEHİR MERKEZ</span>
-              <span className="text-white/35">•</span>
-              <span>EVDEN EVE</span>
-              <span className="text-white/35">•</span>
-              <span>ASANSÖRLÜ</span>
-              <span className="text-white/35">•</span>
-              <span>OFİS</span>
-              <span className="text-white/35">•</span>
-              <span>81 İL</span>
-            </motion.div>
+        {/* Pulled-back Full Uncropped 16:9 Truck Visual Stage */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-2">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.985 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="relative mx-auto aspect-[16/9] w-full max-w-[780px] xl:max-w-[880px] overflow-hidden rounded-3xl border border-white/15 bg-[#0A100D] shadow-2xl shadow-black/70"
+          >
+            <img
+              src={MEDIA.fleetHero}
+              alt="Kırşehir Deveci Nakliyat evden eve, asansörlü ve şehirler arası nakliye aracı"
+              fetchPriority="high"
+              width={1672}
+              height={941}
+              className="h-full w-full object-cover"
+            />
+            {/* Corner badge on visual stage */}
+            <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0A100D]/80 px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wide text-white backdrop-blur-md">
+                <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
+                <span>KIRŞEHİR MERKEZ • EVDEN EVE • ASANSÖRLÜ • OFİS • 81 İL</span>
+              </span>
+            </div>
+          </motion.div>
+        </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.5rem]"
-            >
-              Kırşehir&apos;den 81 İle,{" "}
-              <span className="text-[#22C55E]">Tek Çizik Olmadan.</span>
-            </motion.h1>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.16 }}
-              className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
-            >
-              <p className="max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
-                Çift kat patpat ambalaj, dış cephe mobil asansör ve marangozlu kurulumla evinizi
-                ya da ofisinizi söz verdiğimiz saatte, sabit fiyatla taşıyoruz.
-              </p>
-
-              <a
-                href={CONTACT.phoneTel}
-                className="inline-flex h-12 shrink-0 items-center justify-center gap-2.5 self-start rounded-full border border-white/20 bg-white/10 px-5 text-sm font-bold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#0A100D]"
+        {/* Clean Unobstructed Editorial Headline + Quote Bar Below Truck */}
+        <div className="relative z-10 mx-auto mt-6 flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl space-y-2.5">
+              <motion.h1
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem]"
               >
-                <Phone className="h-4 w-4 text-[#22C55E]" />
-                <span className="font-mono">{CONTACT.phoneDisplay}</span>
-              </a>
-            </motion.div>
+                Kırşehir&apos;den 81 İle,{" "}
+                <span className="text-[#22C55E]">Tek Çizik Olmadan.</span>
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.14 }}
+                className="max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base"
+              >
+                3 kat patpat ambalaj, dış cephe mobil asansör ve marangozlu kurulumla evinizi ya da
+                ofisinizi söz verdiğimiz saatte, sabit fiyatla taşıyoruz.
+              </motion.p>
+            </div>
+
+            <motion.a
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.18 }}
+              href={CONTACT.phoneTel}
+              className="inline-flex h-12 shrink-0 items-center justify-center gap-2.5 self-start rounded-full border border-white/20 bg-white/10 px-5 text-sm font-bold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#0A100D] lg:self-end"
+            >
+              <Phone className="h-4 w-4 text-[#22C55E]" />
+              <span className="font-mono">{CONTACT.phoneDisplay}</span>
+            </motion.a>
           </div>
 
           {/* Bottom-Anchored Architectural Quote Bar */}
@@ -283,7 +280,7 @@ export function HomePage() {
                               rel="noopener noreferrer"
                               className="inline-flex h-11 items-center gap-2 rounded-full bg-[#16A34A] px-5 text-sm font-bold text-white transition-colors hover:bg-[#15803D]"
                             >
-                              <MessageCircle className="h-4 w-4" />
+                              <WhatsAppIcon className="h-[18px] w-[18px]" />
                               <span>{service.shortTitle} Fiyatı Al</span>
                             </a>
                             <Link

@@ -54,9 +54,9 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Evden Eve",
     tagline: "Kırşehir merkez ve ilçelerinde eksiksiz, çiziksiz ev taşıma.",
     description:
-      "Koltuk takımınızdan beyaz eşyanıza, gardırobunuzdan cam vitrininize kadar her parça kalın hava kabarcıklı patpat ve streç filmle iki kat sarılır. Mobilyalarınız marangoz ekibimizce sökülüp yeni evinizde tek tek kurulur.",
+      "Koltuk takımınızdan beyaz eşyanıza, gardırobunuzdan cam vitrininize kadar her parça kalın hava kabarcıklı patpat ve streç filmle 3 kat sarılır. Mobilyalarınız marangoz ekibimizce sökülüp yeni evinizde tek tek kurulur.",
     highlights: [
-      "Çift kat kırmızı & mavi patpat ambalaj",
+      "3 kat kırmızı & mavi patpat ambalaj",
       "Usta marangozlu gardırop ve mobilya montajı",
       "Beyaz eşya söküm ve bağlantı hazırlığı",
       "Kapalı çelik kasa, temiz ve darbe emici araç içi",
@@ -133,7 +133,7 @@ export interface VideoReelItem {
 export const VIDEO_REELS: VideoReelItem[] = [
   {
     id: "wrapping-action",
-    title: "Yerinde Çift Kat Ambalaj",
+    title: "Yerinde 3 Kat Ambalaj",
     subtitle: "Sandalyeden koltuk takımına her parça patpat + streç ile sarılır.",
     tag: "Canlı Paketleme",
     src: MEDIA.videoWrapping,
@@ -179,7 +179,7 @@ export const GALLERY_PHOTOS: GalleryItem[] = [
   },
   {
     id: "packing-livingroom",
-    title: "Salon Takımı Çift Kat Sarım",
+    title: "Salon Takımı 3 Kat Sarım",
     category: "paketleme",
     categoryLabel: "Paketleme",
     src: MEDIA.packingLivingroom,
@@ -260,9 +260,9 @@ export const PROCESS_STEPS = [
   },
   {
     step: "02",
-    title: "Çift Kat Patpat Ambalaj",
+    title: "3 Kat Patpat Ambalaj",
     description:
-      "Taşıma günü ekibimiz tüm mobilya, beyaz eşya ve koltuklarınızı kırmızı-mavi hava kabarcıklı patpat ve streç filmle özenle sarar.",
+      "Taşıma günü ekibimiz tüm mobilya, beyaz eşya ve koltuklarınızı kırmızı-mavi hava kabarcıklı patpat ve streç filmle 3 kat özenle sarar.",
   },
   {
     step: "03",
@@ -316,7 +316,7 @@ export const TESTIMONIALS = [
   {
     name: "Selin Yılmaz",
     route: "Kırşehir Merkez İçi (Asansörlü Taşıma)",
-    text: "Koltukları ve cam vitrinleri çift kat patpatla sardıklarını görünce içim çok rahatladı. Sabah 08:30'da geldiler, öğleden sonra yeni evimize yerleşmiştik bile. Ekip son derece saygılı ve pratik.",
+    text: "Koltukları ve cam vitrinleri 3 kat patpatla sardıklarını görünce içim çok rahatladı. Sabah 08:30'da geldiler, öğleden sonra yeni evimize yerleşmiştik bile. Ekip son derece saygılı ve pratik.",
   },
   {
     name: "Av. Hakan Demir",
@@ -349,6 +349,6 @@ export const FAQS = [
   {
     question: "Eşyalar taşınırken zarar görürse ne olur?",
     answer:
-      "Tüm taşımalarımızda çift kat patpat ambalaj ile hasar riskini en aza indiriyoruz; buna ek olarak eşyalarınız taşıma sigortası güvencesi altında taşınır.",
+      "Tüm taşımalarımızda 3 kat patpat ambalaj ile hasar riskini en aza indiriyoruz; buna ek olarak eşyalarınız taşıma sigortası güvencesi altında taşınır.",
   },
 ];

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, MapPin, Layers, Home, MessageCircle } from "lucide-react";
+import { ArrowRight, MapPin, Layers, Home } from "lucide-react";
 import { ALL_CITIES, buildWhatsAppUrl } from "../data/siteData";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const SERVICE_TYPES = [
   "Evden Eve Nakliyat",
@@ -117,7 +118,7 @@ export function QuoteBar() {
           type="submit"
           className="inline-flex h-14 lg:h-full min-h-[56px] items-center justify-center gap-2.5 rounded-2xl bg-[#16A34A] px-6 text-sm font-bold text-white shadow-lg shadow-[#16A34A]/30 transition-colors hover:bg-[#15803D] cursor-pointer whitespace-nowrap"
         >
-          <MessageCircle className="h-4 w-4" />
+          <WhatsAppIcon className="h-5 w-5" />
           <span>Anında Fiyat Al</span>
         </motion.button>
       </div>

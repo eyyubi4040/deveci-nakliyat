@@ -2,14 +2,13 @@ import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Phone,
-  MessageCircle,
   MapPin,
   Clock,
   CheckCircle2,
   AlertCircle,
-  Send,
 } from "lucide-react";
 import { ALL_CITIES, CONTACT, buildWhatsAppUrl } from "../data/siteData";
+import { WhatsAppIcon } from "../components/WhatsAppIcon";
 
 const SERVICE_OPTIONS = [
   "Evden Eve Nakliyat",
@@ -133,8 +132,8 @@ export function ContactPage() {
             rel="noopener noreferrer"
             className="flex items-center gap-4 rounded-3xl border border-black/10 bg-white p-6 transition-transform hover:-translate-y-0.5 hover:border-[#16A34A]"
           >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#16A34A]/10 text-[#15803D]">
-              <MessageCircle className="h-5 w-5" />
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#25D366]/15 text-[#15803D]">
+              <WhatsAppIcon className="h-6 w-6 text-[#25D366]" />
             </div>
             <div>
               <p className="text-xs font-medium text-[#0E1612]/55">WhatsApp Hızlı Hat</p>
@@ -375,7 +374,7 @@ export function ContactPage() {
               type="submit"
               className="inline-flex h-14 items-center justify-center gap-2.5 rounded-2xl bg-[#16A34A] px-8 text-base font-bold text-white shadow-lg shadow-[#16A34A]/25 transition-colors hover:bg-[#15803D] cursor-pointer"
             >
-              <Send className="h-4 w-4" />
+              <WhatsAppIcon className="h-5 w-5" />
               <span>WhatsApp ile Fiyat İste</span>
             </motion.button>
           </div>

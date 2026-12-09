@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { Phone, MessageCircle, MapPin, Clock, ArrowUpRight } from "lucide-react";
+import { Phone, MapPin, Clock, ArrowUpRight } from "lucide-react";
 import { CONTACT, MEDIA, buildWhatsAppUrl } from "../data/siteData";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function Footer() {
   return (
@@ -42,7 +43,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex h-14 items-center justify-center gap-2.5 rounded-2xl bg-[#16A34A] px-7 text-base font-bold text-white shadow-lg shadow-[#16A34A]/25 transition-all hover:-translate-y-0.5 hover:bg-[#15803D] active:scale-[0.98]"
               >
-                <MessageCircle className="h-5 w-5" />
+                <WhatsAppIcon className="h-5 w-5" />
                 <span>WhatsApp Teklif</span>
               </a>
             </div>
@@ -51,14 +52,16 @@ export function Footer() {
           {/* Bottom Grid */}
           <div className="grid grid-cols-1 gap-10 py-12 md:grid-cols-12">
             <div className="md:col-span-5 space-y-5">
-              <img
-                src={MEDIA.logo}
-                alt="Kırşehir Deveci Nakliyat"
-                loading="lazy"
-                width={176}
-                height={58}
-                className="h-12 w-auto object-contain"
-              />
+              <div className="inline-flex rounded-2xl bg-white px-5 py-3 shadow-lg shadow-black/25">
+                <img
+                  src={MEDIA.logo}
+                  alt="Kırşehir Deveci Nakliyat"
+                  loading="lazy"
+                  width={210}
+                  height={70}
+                  className="h-14 w-auto object-contain"
+                />
+              </div>
               <p className="max-w-sm text-sm leading-relaxed text-white/65">
                 Kırşehir merkezli kendi özmal kapalı kasa araçlarımız ve deneyimli ekibimizle evden
                 eve, asansörlü, ofis ve ilden ile taşımacılık hizmeti sunuyoruz.
@@ -148,7 +151,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#16A34A] text-sm font-bold text-white"
           >
-            <MessageCircle className="h-4 w-4" />
+            <WhatsAppIcon className="h-5 w-5" />
             <span>WhatsApp Fiyat</span>
           </a>
         </div>

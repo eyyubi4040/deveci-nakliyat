@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Phone, X, MessageCircle } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import { CONTACT, MEDIA, buildWhatsAppUrl } from "../data/siteData";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const NAV_LINKS = [
   { label: "Ana Sayfa", to: "/" },
@@ -43,24 +44,28 @@ export function Navbar() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
         <div
-          className={`mx-auto flex h-16 max-w-7xl items-center justify-between rounded-full border px-4 sm:px-6 transition-all duration-300 ${
+          className={`mx-auto flex h-[68px] sm:h-[78px] max-w-7xl items-center justify-between rounded-full border px-3 sm:px-5 transition-all duration-300 ${
             useDarkSurface
-              ? "border-white/15 bg-[#0A100D]/55 text-white backdrop-blur-xl shadow-lg shadow-black/20"
-              : "border-black/10 bg-white/90 text-[#0E1612] backdrop-blur-xl shadow-lg shadow-black/5"
+              ? "border-white/15 bg-[#0A100D]/75 text-white backdrop-blur-xl shadow-lg shadow-black/30"
+              : "border-black/10 bg-white/95 text-[#0E1612] backdrop-blur-xl shadow-lg shadow-black/5"
           }`}
         >
           {/* Logo */}
           <Link
             to="/"
             aria-label="Kırşehir Deveci Nakliyat Ana Sayfa"
-            className="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16A34A] rounded-full"
+            className={`flex items-center rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16A34A] ${
+              useDarkSurface
+                ? "bg-white px-3.5 py-1.5 sm:px-5 sm:py-2 shadow-md shadow-black/25"
+                : "px-1 py-1"
+            }`}
           >
             <img
               src={MEDIA.logo}
               alt="Kırşehir Deveci Nakliyat Logo"
-              width={148}
-              height={49}
-              className="h-10 sm:h-11 w-auto object-contain drop-shadow-sm"
+              width={210}
+              height={70}
+              className="h-10 sm:h-12 md:h-[52px] w-auto object-contain"
             />
           </Link>
 
@@ -100,7 +105,7 @@ export function Navbar() {
                   : "border border-black/10 bg-[#F6F7F4] text-[#0E1612] hover:bg-black/10"
               }`}
             >
-              <MessageCircle className="h-4 w-4 text-[#22C55E]" />
+              <WhatsAppIcon className="h-[18px] w-[18px] text-[#25D366]" />
               <span>WhatsApp</span>
             </a>
             <motion.a
@@ -192,10 +197,10 @@ export function Navbar() {
                   href={buildWhatsAppUrl("Merhaba Deveci Nakliyat, taşınma için fiyat teklifi almak istiyorum.")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#16A34A] text-white font-semibold"
+                  className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#25D366] text-white font-semibold"
                 >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>WhatsApp'tan Fiyat Al</span>
+                  <WhatsAppIcon className="h-5 w-5" />
+                  <span>WhatsApp&apos;tan Fiyat Al</span>
                 </a>
               </div>
             </motion.div>

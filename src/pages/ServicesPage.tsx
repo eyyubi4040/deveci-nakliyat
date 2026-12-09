@@ -1,14 +1,15 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Check, MessageCircle, Phone, ShieldCheck, Wrench, PackageCheck } from "lucide-react";
+import { Check, Phone, ShieldCheck, Wrench, PackageCheck } from "lucide-react";
 import { CONTACT, SERVICES, buildWhatsAppUrl } from "../data/siteData";
+import { WhatsAppIcon } from "../components/WhatsAppIcon";
 
 const STANDARD_INCLUDED = [
   {
     icon: PackageCheck,
-    title: "Çift Kat Patpat & Streç",
-    text: "Koltuk, beyaz eşya, TV ve ahşap mobilyalar önce hava kabarcıklı patpat, ardından kalın streç filmle sarılır.",
+    title: "3 Kat Patpat & Streç",
+    text: "Koltuk, beyaz eşya, TV ve ahşap mobilyalar önce 3 kat hava kabarcıklı patpat, ardından kalın streç filmle sarılır.",
   },
   {
     icon: Wrench,
@@ -127,7 +128,7 @@ export function ServicesPage() {
                       rel="noopener noreferrer"
                       className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 text-sm font-bold text-white transition-colors hover:bg-[#15803D]"
                     >
-                      <MessageCircle className="h-4 w-4" />
+                      <WhatsAppIcon className="h-[18px] w-[18px]" />
                       <span>WhatsApp Teklif</span>
                     </a>
                     <a
