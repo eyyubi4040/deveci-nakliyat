@@ -98,13 +98,41 @@ export function HomePage() {
       {/* =====================================================================
           1. FULL-BLEED CINEMA HERO (Auto-crossfade: Kapalı Kasa <-> Mobil Asansörlü)
          ===================================================================== */}
-      <section className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#0A100D] pt-24 pb-6 sm:pb-10">
-        {/* Dual wide-angle branded hero slides with smooth cinema crossfade */}
+      <section className="relative flex w-full flex-col justify-end overflow-hidden bg-[#0A100D] pt-20 pb-8 md:min-h-[100svh] md:pt-24 md:pb-10">
+        {/* MOBILE ONLY: Exact 16:9 edge-to-edge full-fit truck showcase (zero cropping on phones!) */}
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0A100D] md:hidden">
+          {HERO_SLIDES.map((slide, idx) => {
+            const isCurrent = idx === heroSlideIdx;
+            return (
+              <motion.img
+                key={`mobile-${slide.id}`}
+                src={slide.src}
+                alt={slide.alt}
+                fetchPriority={idx === 0 ? "high" : "low"}
+                width={1344}
+                height={756}
+                initial={false}
+                animate={{
+                  opacity: isCurrent ? 1 : 0,
+                }}
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute inset-0 h-full w-full object-contain bg-[#0A100D]"
+                aria-hidden={!isCurrent}
+              />
+            );
+          })}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0A100D] to-transparent"
+          />
+        </div>
+
+        {/* DESKTOP ONLY: Full-bleed wide-angle branded hero slides with smooth cinema crossfade */}
         {HERO_SLIDES.map((slide, idx) => {
           const isCurrent = idx === heroSlideIdx;
           return (
             <motion.img
-              key={slide.id}
+              key={`desktop-${slide.id}`}
               src={slide.src}
               alt={slide.alt}
               fetchPriority={idx === 0 ? "high" : "low"}
@@ -116,19 +144,13 @@ export function HomePage() {
                 scale: isCurrent ? 1 : 1.03,
               }}
               transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[60%_42%] sm:object-[center_42%]"
+              className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-[center_42%] md:block"
               aria-hidden={!isCurrent}
             />
           );
         })}
 
-        {/* Mobile-only full dark shadow overlay for crisp white text readability */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/65 via-black/60 to-[#0A100D] md:hidden"
-        />
-
-        {/* Editorial Scrim Overlays — keeps sky & truck bright and clear on desktop while foreground road holds high-contrast text */}
+        {/* DESKTOP ONLY: Editorial Scrim Overlays */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 hidden h-32 bg-gradient-to-b from-[#0A100D]/75 via-[#0A100D]/30 to-transparent md:block"
@@ -138,8 +160,8 @@ export function HomePage() {
           className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[56%] bg-gradient-to-t from-[#0A100D] via-[#0A100D]/80 to-transparent md:block"
         />
 
-        {/* Hero Foreground — Anchored cleanly over the lower road band */}
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-5 sm:gap-6 px-4 sm:px-6 lg:px-8">
+        {/* Hero Foreground — Cleanly below truck on mobile, anchored over road on desktop */}
+        <div className="relative z-10 mx-auto mt-4 flex w-full max-w-7xl flex-col gap-5 px-4 sm:px-6 md:mt-0 md:gap-6 lg:px-8">
           <div className="max-w-4xl space-y-3.5">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
