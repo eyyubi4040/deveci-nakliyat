@@ -135,24 +135,24 @@ export function HomePage() {
       </section>
 
       {/* =====================================================================
-          3. DARK FULL-BLEED "SAHA GERÇEKLİĞİ" — REAL VIDEOS & PACKING CRAFT
+          3. LIGHT "SAHA GERÇEKLİĞİ" — REAL VIDEOS & PACKING CRAFT
          ===================================================================== */}
-      <section className="relative overflow-hidden bg-[#0A100D] pt-8 pb-20 text-white sm:pt-12 sm:pb-28">
+      <section className="relative overflow-hidden border-b border-black/5 bg-white py-20 text-[#0E1612] sm:py-28">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-24 h-96 w-96 rounded-full bg-[#16A34A]/15 blur-[140px]"
+          className="pointer-events-none absolute right-0 top-24 h-96 w-96 rounded-full bg-[#22C55E]/10 blur-[140px]"
         />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#22C55E]">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#15803D]">
                 SAHADAN GERÇEK GÖRÜNTÜLER
               </p>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-5xl">
+              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-[#0E1612] sm:text-5xl">
                 Stok fotoğraf değil, kendi paketlememiz.
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-white/70">
+              <p className="mt-4 text-base leading-relaxed text-[#0E1612]/70">
                 Eşyalarınızı nasıl sardığımızı, koltuk ve dolapları nasıl koruduğumuzu gerçek taşıma
                 videolarımızdan izleyin. Sesi açmak veya büyütmek için videolara dokunun.
               </p>
@@ -163,14 +163,14 @@ export function HomePage() {
                 href={CONTACT.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 text-sm font-semibold text-white transition-colors hover:border-[#E1306C] hover:bg-[#E1306C] hover:text-white"
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-black/15 bg-white px-5 text-sm font-semibold text-[#0E1612] transition-colors hover:border-[#E1306C] hover:bg-[#E1306C] hover:text-white"
               >
                 <InstagramIcon className="h-4 w-4" />
                 <span>{CONTACT.instagramHandle}</span>
               </a>
               <Link
                 to="/calismalarimiz"
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#0A100D]"
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-black/15 bg-white px-6 text-sm font-semibold text-[#0E1612] transition-colors hover:bg-[#0E1612] hover:text-white"
               >
                 <span>Tüm Fotoğraf &amp; Videolar</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -223,7 +223,7 @@ export function HomePage() {
                     caption: photo.caption,
                   })
                 }
-                className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-[#121B16] text-left cursor-pointer"
+                className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-black/10 bg-[#E9ECE6] text-left shadow-lg shadow-black/10 transition-shadow hover:shadow-xl hover:shadow-black/15 cursor-pointer"
               >
                 <img
                   src={photo.src}

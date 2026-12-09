@@ -105,7 +105,7 @@ export function VideoReelCard({ reel, onExpand }: VideoReelCardProps) {
   return (
     <div
       ref={containerRef}
-      className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#111A15] shadow-2xl shadow-black/40"
+      className="group relative overflow-hidden rounded-3xl border border-black/10 bg-[#111A15] shadow-xl shadow-black/25"
     >
       <div
         className="relative aspect-[9/16] w-full cursor-pointer overflow-hidden bg-[#0D1511]"
