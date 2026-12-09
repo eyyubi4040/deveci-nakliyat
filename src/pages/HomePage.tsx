@@ -71,47 +71,37 @@ export function HomePage() {
   return (
     <div className="bg-[#F6F7F4] text-[#0E1612]">
       {/* =====================================================================
-          1. FULL-BLEED CINEMA HERO (Version 1 overlaid layout + pulled-back uncropped truck)
+          1. FULL-BLEED CINEMA HERO (Custom wide-angle branded truck + overlaid dock)
          ===================================================================== */}
       <section className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#0A100D] pt-24 pb-6 sm:pb-10">
-        {/* Layer 1: Full-bleed atmospheric backdrop so wide screens fill edge-to-edge */}
+        {/* Full-bleed wide-angle branded hero photograph (LCP optimized) */}
         <img
-          src={MEDIA.fleetHero}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-2xl brightness-50"
+          src={MEDIA.heroWide}
+          alt="Kırşehir Deveci Nakliyat evden eve, asansörlü ve şehirler arası nakliye kamyonu"
+          fetchPriority="high"
+          width={1920}
+          height={1080}
+          className="absolute inset-0 h-full w-full object-cover object-[60%_42%] sm:object-[center_42%]"
         />
 
-        {/* Layer 2: Crisp, pulled-back, 100% uncropped truck seamlessly blended edge-to-edge */}
-        <div className="pointer-events-none absolute inset-0 flex items-start sm:items-center justify-center pt-16 sm:pt-6">
-          <img
-            src={MEDIA.fleetHero}
-            alt="Kırşehir Deveci Nakliyat evden eve, asansörlü ve şehirler arası nakliye aracı"
-            fetchPriority="high"
-            width={1672}
-            height={941}
-            className="h-auto max-h-[88svh] w-full object-contain sm:[mask-image:linear-gradient(to_right,transparent_0%,black_6%,black_94%,transparent_100%)]"
-          />
-        </div>
-
-        {/* Layer 3: Editorial Scrim Overlays (keeps truck sharp while headline & bar stay crystal clear) */}
+        {/* Editorial Scrim Overlays — keeps sky & truck bright and clear while foreground road holds high-contrast text */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0A100D]/75 via-[#0A100D]/20 to-[#0A100D]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#0A100D]/75 via-[#0A100D]/30 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#0A100D] via-[#0A100D]/82 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-[#0A100D] via-[#0A100D]/80 to-transparent"
         />
 
-        {/* Hero Foreground — Everything cleanly visible above the fold */}
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-6 sm:gap-7 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl space-y-4">
+        {/* Hero Foreground — Anchored cleanly over the lower road band */}
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-5 sm:gap-6 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl space-y-3.5">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-black/50 px-4 py-1.5 text-xs font-semibold tracking-wide text-white/95 backdrop-blur-md"
+              className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-black/55 px-4 py-1.5 text-xs font-semibold tracking-wide text-white/95 backdrop-blur-md"
             >
               <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
               <span>KIRŞEHİR MERKEZ</span>
@@ -148,7 +138,7 @@ export function HomePage() {
 
               <a
                 href={CONTACT.phoneTel}
-                className="inline-flex h-12 shrink-0 items-center justify-center gap-2.5 self-start rounded-full border border-white/20 bg-black/45 px-5 text-sm font-bold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#0A100D]"
+                className="inline-flex h-12 shrink-0 items-center justify-center gap-2.5 self-start rounded-full border border-white/20 bg-black/50 px-5 text-sm font-bold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#0A100D]"
               >
                 <Phone className="h-4 w-4 text-[#22C55E]" />
                 <span className="font-mono">{CONTACT.phoneDisplay}</span>

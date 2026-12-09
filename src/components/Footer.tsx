@@ -53,12 +53,12 @@ export function Footer() {
           <div className="grid grid-cols-1 gap-10 py-12 md:grid-cols-12">
             <div className="md:col-span-5 space-y-5">
               <img
-                src={MEDIA.logoDark}
+                src={MEDIA.logo}
                 alt="Kırşehir Deveci Nakliyat"
                 loading="lazy"
-                width={228}
-                height={76}
-                className="h-14 sm:h-16 w-auto object-contain"
+                width={216}
+                height={72}
+                className="h-14 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)]"
               />
               <p className="max-w-sm text-sm leading-relaxed text-white/65">
                 Kırşehir merkezli kendi özmal kapalı kasa araçlarımız ve deneyimli ekibimizle evden
