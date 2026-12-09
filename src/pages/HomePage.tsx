@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -61,28 +61,66 @@ const CRAFT_PHOTOS = [
   },
 ];
 
+const HERO_SLIDES = [
+  {
+    id: "kapali-kasa",
+    label: "Kapalı Kasa Filo",
+    src: MEDIA.heroWide,
+    alt: "Kırşehir Deveci Nakliyat evden eve, asansörlü ve şehirler arası kapalı kasa nakliye kamyonu",
+  },
+  {
+    id: "asansorlu",
+    label: "Dış Cephe Asansörlü",
+    src: MEDIA.heroElevatorWide,
+    alt: "Kırşehir Deveci Nakliyat dış cephe mobil asansörlü nakliyat aracı",
+  },
+];
+
 export function HomePage() {
+  const [heroSlideIdx, setHeroSlideIdx] = useState(0);
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [lightboxMedia, setLightboxMedia] = useState<LightboxMedia | null>(null);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) return;
+    const timer = window.setInterval(() => {
+      setHeroSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const activeService = SERVICES[activeServiceIdx];
 
   return (
     <div className="bg-[#F6F7F4] text-[#0E1612]">
       {/* =====================================================================
-          1. FULL-BLEED CINEMA HERO (Custom wide-angle branded truck + overlaid dock)
+          1. FULL-BLEED CINEMA HERO (Auto-crossfade: Kapalı Kasa <-> Mobil Asansörlü)
          ===================================================================== */}
       <section className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#0A100D] pt-24 pb-6 sm:pb-10">
-        {/* Full-bleed wide-angle branded hero photograph (LCP optimized) */}
-        <img
-          src={MEDIA.heroWide}
-          alt="Kırşehir Deveci Nakliyat evden eve, asansörlü ve şehirler arası nakliye kamyonu"
-          fetchPriority="high"
-          width={1920}
-          height={1080}
-          className="absolute inset-0 h-full w-full object-cover object-[60%_42%] sm:object-[center_42%]"
-        />
+        {/* Dual wide-angle branded hero slides with smooth cinema crossfade */}
+        {HERO_SLIDES.map((slide, idx) => {
+          const isCurrent = idx === heroSlideIdx;
+          return (
+            <motion.img
+              key={slide.id}
+              src={slide.src}
+              alt={slide.alt}
+              fetchPriority={idx === 0 ? "high" : "low"}
+              width={1344}
+              height={756}
+              initial={false}
+              animate={{
+                opacity: isCurrent ? 1 : 0,
+                scale: isCurrent ? 1 : 1.03,
+              }}
+              transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[60%_42%] sm:object-[center_42%]"
+              aria-hidden={!isCurrent}
+            />
+          );
+        })}
 
         {/* Mobile-only full dark shadow overlay for crisp white text readability */}
         <div
@@ -142,13 +180,42 @@ export function HomePage() {
                 ofisinizi söz verdiğimiz saatte, sabit fiyatla taşıyoruz.
               </p>
 
-              <a
-                href={CONTACT.phoneTel}
-                className="inline-flex h-12 shrink-0 items-center justify-center gap-2.5 self-start rounded-full border border-white/20 bg-black/50 px-5 text-sm font-bold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#0A100D]"
-              >
-                <Phone className="h-4 w-4 text-[#22C55E]" />
-                <span className="font-mono">{CONTACT.phoneDisplay}</span>
-              </a>
+              <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-center">
+                <a
+                  href={CONTACT.phoneTel}
+                  className="inline-flex h-12 shrink-0 items-center justify-center gap-2.5 rounded-full border border-white/20 bg-black/50 px-5 text-sm font-bold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#0A100D]"
+                >
+                  <Phone className="h-4 w-4 text-[#22C55E]" />
+                  <span className="font-mono">{CONTACT.phoneDisplay}</span>
+                </a>
+
+                {/* Subtle hero slide switcher */}
+                <div
+                  role="tablist"
+                  aria-label="Hero görsel seçimi"
+                  className="inline-flex h-12 items-center gap-1 rounded-full border border-white/15 bg-black/45 p-1 backdrop-blur-md"
+                >
+                  {HERO_SLIDES.map((slide, idx) => {
+                    const active = idx === heroSlideIdx;
+                    return (
+                      <button
+                        key={slide.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setHeroSlideIdx(idx)}
+                        className={`h-9 rounded-full px-3.5 text-xs font-semibold transition-colors cursor-pointer ${
+                          active
+                            ? "bg-[#16A34A] text-white"
+                            : "text-white/70 hover:text-white"
+                        }`}
+                      >
+                        {slide.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </motion.div>
           </div>
 

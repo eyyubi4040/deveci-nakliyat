@@ -3,6 +3,7 @@ const GCS_BASE = "https://storage.googleapis.com/eycodex/deveci-nakliyat/media";
 export const MEDIA = {
   logo: `${GCS_BASE}/logo.png`,
   heroWide: `${GCS_BASE}/hero-truck-wide.jpg`,
+  heroElevatorWide: `${GCS_BASE}/hero-elevator-wide.jpg`,
   fleetHero: `${GCS_BASE}/fleet-hero.jpg`,
   fleetClean: `${GCS_BASE}/fleet-clean.jpg`,
   fleetRear: `${GCS_BASE}/fleet-rear-40.jpg`,
@@ -103,8 +104,8 @@ export const SERVICES: ServiceItem[] = [
       "Taşıma süresini yarıya indiren hızlı operasyon",
       "Site ve apartman yönetimleriyle tam uyum",
     ],
-    image: MEDIA.fleetHero,
-    imageAlt: "Kırşehir Deveci Nakliyat asansörlü evden eve nakliye aracı",
+    image: MEDIA.heroElevatorWide,
+    imageAlt: "Kırşehir Deveci Nakliyat dış cephe mobil asansörlü evden eve nakliye aracı",
     imageOrientation: "landscape",
     badge: "Yüksek Kat Çözümü",
   },
