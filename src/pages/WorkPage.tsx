@@ -4,6 +4,7 @@ import { Film, Truck, PackageCheck, Expand } from "lucide-react";
 import { GALLERY_PHOTOS, VIDEO_REELS } from "../data/siteData";
 import { VideoReelCard } from "../components/VideoReelCard";
 import { LightboxDialog, type LightboxMedia } from "../components/LightboxDialog";
+import { SeoHead } from "../components/SeoHead";
 
 type FilterType = "tumu" | "videolar" | "arac" | "paketleme";
 
@@ -27,6 +28,12 @@ export function WorkPage() {
 
   return (
     <div className="bg-[#F6F7F4] pt-28 pb-20 sm:pt-36 sm:pb-28">
+      <SeoHead
+        title="Çalışmalarımız | Gerçek Paketleme Fotoğrafları & Saha Videoları — Kırşehir Deveci Nakliyat"
+        description="Kırşehir Deveci Nakliyat gerçek 3 kat patpat paketleme videoları, kapalı kasa araç içi istifleme ve 40 ACV 697 özmal filo çalışmalarımız."
+        keywords="kırşehir deveci nakliyat çalışmaları, evden eve paketleme videoları, kırşehir nakliye araçları, 40 acv 697"
+        path="/calismalarimiz"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col gap-6 border-b border-black/10 pb-10 lg:flex-row lg:items-end lg:justify-between">

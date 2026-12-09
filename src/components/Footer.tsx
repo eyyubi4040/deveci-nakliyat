@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Phone, MapPin, Clock, ArrowUpRight } from "lucide-react";
 import { CONTACT, MEDIA, buildWhatsAppUrl } from "../data/siteData";
+import { KIRSEHIR_DISTRICTS, SURROUNDING_PROVINCES } from "../data/regionsData";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function Footer() {
@@ -131,6 +132,40 @@ export function Footer() {
                     {CONTACT.phoneDisplay}
                   </a>
                 </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Clean Regional SEO Links Bar (Kırşehir İlçeleri & Çevre İller) */}
+          <div className="border-t border-white/10 py-6">
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#22C55E]">
+                  Kırşehir İlçeleri:
+                </span>
+                {KIRSEHIR_DISTRICTS.map((r) => (
+                  <Link
+                    key={r.slug}
+                    to={`/bolgeler/${r.slug}`}
+                    className="text-white/60 transition-colors hover:text-white"
+                  >
+                    {r.name} Nakliyat
+                  </Link>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#22C55E]">
+                  Çevre İller:
+                </span>
+                {SURROUNDING_PROVINCES.map((r) => (
+                  <Link
+                    key={r.slug}
+                    to={`/bolgeler/${r.slug}`}
+                    className="text-white/60 transition-colors hover:text-white"
+                  >
+                    {r.name} – Kırşehir Nakliyat
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

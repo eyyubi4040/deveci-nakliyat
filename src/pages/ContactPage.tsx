@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { ALL_CITIES, CONTACT, buildWhatsAppUrl } from "../data/siteData";
 import { WhatsAppIcon } from "../components/WhatsAppIcon";
+import { SeoHead } from "../components/SeoHead";
 
 const SERVICE_OPTIONS = [
   "Evden Eve Nakliyat",
@@ -92,6 +93,12 @@ export function ContactPage() {
 
   return (
     <div className="bg-[#F6F7F4] pt-28 pb-20 sm:pt-36 sm:pb-28">
+      <SeoHead
+        title="İletişim & Ücretsiz Fiyat Teklifi | Kırşehir Deveci Nakliyat — 0541 568 00 40"
+        description="Kırşehir Bağbaşı merkezli Deveci Nakliyat'tan dakikalar içinde sabit fiyat teklifi alın. Telefon: 0541 568 00 40 — 7/24 WhatsApp hızlı teklif hattı."
+        keywords="kırşehir deveci nakliyat telefon, kırşehir nakliyat fiyat teklifi, bağbaşı kırşehir nakliyat, 0541 568 00 40"
+        path="/iletisim"
+      />
       <div aria-live="polite" className="visually-hidden">
         {liveAnnouncement}
       </div>

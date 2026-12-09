@@ -7,6 +7,8 @@ import { HomePage } from "./pages/HomePage";
 import { ServicesPage } from "./pages/ServicesPage";
 import { WorkPage } from "./pages/WorkPage";
 import { ContactPage } from "./pages/ContactPage";
+import { RegionsPage } from "./pages/RegionsPage";
+import { RegionDetailPage } from "./pages/RegionDetailPage";
 
 function ScrollToTop() {
   const { pathname, hash, key } = useLocation();
@@ -29,6 +31,8 @@ export function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/hizmetler" element={<ServicesPage />} />
+              <Route path="/bolgeler" element={<RegionsPage />} />
+              <Route path="/bolgeler/:slug" element={<RegionDetailPage />} />
               <Route path="/calismalarimiz" element={<WorkPage />} />
               <Route path="/iletisim" element={<ContactPage />} />
               <Route path="*" element={<HomePage />} />

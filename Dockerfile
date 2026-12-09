@@ -18,6 +18,7 @@ ENV PORT=3000
 
 COPY --from=builder /app/dist ./dist
 COPY server.ts ./server.ts
+COPY src/data/regionsData.ts ./src/data/regionsData.ts
 
 EXPOSE 3000
 

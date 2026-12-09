@@ -8,6 +8,7 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 const NAV_LINKS = [
   { label: "Ana Sayfa", to: "/" },
   { label: "Hizmetler", to: "/hizmetler" },
+  { label: "Bölgeler", to: "/bolgeler" },
   { label: "Çalışmalarımız", to: "/calismalarimiz" },
   { label: "İletişim", to: "/iletisim" },
 ];

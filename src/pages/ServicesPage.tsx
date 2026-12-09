@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Check, Phone, ShieldCheck, Wrench, PackageCheck } from "lucide-react";
 import { CONTACT, SERVICES, buildWhatsAppUrl } from "../data/siteData";
 import { WhatsAppIcon } from "../components/WhatsAppIcon";
+import { SeoHead } from "../components/SeoHead";
 
 const STANDARD_INCLUDED = [
   {
@@ -37,6 +38,12 @@ export function ServicesPage() {
 
   return (
     <div className="bg-[#F6F7F4] pt-28 pb-20 sm:pt-36 sm:pb-28">
+      <SeoHead
+        title="Hizmetlerimiz | Evden Eve, Asansörlü, Ofis & İlden İle Nakliyat — Kırşehir Deveci Nakliyat"
+        description="Kırşehir Deveci Nakliyat: 3 kat patpat ambalajlı evden eve nakliyat, dış cephe mobil asansörlü taşıma, ofis taşımacılığı ve 81 ile sigortalı şehirler arası nakliye. 0541 568 00 40."
+        keywords="kırşehir evden eve nakliyat, kırşehir asansörlü taşıma, kırşehir ofis nakliyat, kırşehir ilden ile nakliyat, 3 kat patpat ambalaj"
+        path="/hizmetler"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Editorial Page Header */}
         <div className="max-w-3xl">

@@ -26,6 +26,8 @@ import { QuoteBar } from "../components/QuoteBar";
 import { VideoReelCard } from "../components/VideoReelCard";
 import { LightboxDialog, type LightboxMedia } from "../components/LightboxDialog";
 import { WhatsAppIcon } from "../components/WhatsAppIcon";
+import { SeoHead } from "../components/SeoHead";
+import { KIRSEHIR_DISTRICTS, SURROUNDING_PROVINCES } from "../data/regionsData";
 
 const MARQUEE_ITEMS = [
   "EVDEN EVE NAKLİYAT",
@@ -95,6 +97,21 @@ export function HomePage() {
 
   return (
     <div className="bg-[#F6F7F4] text-[#0E1612]">
+      <SeoHead
+        title="Kırşehir Deveci Nakliyat | Evden Eve, Asansörlü, Ofis ve İlden İle Taşımacılık"
+        description="Kırşehir Merkez, Kaman, Mucur, Çiçekdağı, Akpınar, Boztepe, Akçakent ve çevre illerde 3 kat patpat ambalajlı, dış cephe asansörlü, marangozlu ve sigortalı evden eve nakliyat. 0541 568 00 40."
+        keywords="kırşehir evden eve nakliyat, kırşehir nakliyat, kırşehir asansörlü nakliyat, kaman nakliyat, mucur nakliyat, çiçekdağı nakliyat, akpınar nakliyat, boztepe nakliyat, akçakent nakliyat, nevşehir kırşehir nakliyat, ankara kırşehir nakliyat, deveci nakliyat"
+        path="/"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQS.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          })),
+        }}
+      />
       {/* =====================================================================
           1. FULL-BLEED CINEMA HERO (Auto-crossfade: Kapalı Kasa <-> Mobil Asansörlü)
          ===================================================================== */}
@@ -535,6 +552,33 @@ export function HomePage() {
               </motion.button>
             ))}
           </div>
+
+          {/* Dedicated SEO Regional Pages Strip: Kırşehir İlçeleri & Çevre İller */}
+          <div className="mt-8 border-t border-black/10 pt-6">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#0E1612]/65">
+                Kırşehir İlçeleri &amp; Yakın İl Sayfaları
+              </p>
+              <Link
+                to="/bolgeler"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#15803D] hover:underline"
+              >
+                <span>Tüm Hizmet Bölgeleri</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {[...KIRSEHIR_DISTRICTS, ...SURROUNDING_PROVINCES.slice(0, 6)].map((r) => (
+                <Link
+                  key={r.slug}
+                  to={`/bolgeler/${r.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-[#F6F7F4] px-3.5 py-1.5 text-xs font-semibold text-[#0E1612]/80 transition-colors hover:border-[#16A34A] hover:bg-[#0A100D] hover:text-white"
+                >
+                  <span>{r.name} Nakliyat</span>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -608,6 +652,33 @@ export function HomePage() {
                 </div>
               </a>
             ))}
+          </div>
+
+          {/* Dedicated SEO Regional Pages Strip: Kırşehir İlçeleri & Çevre İller */}
+          <div className="mt-8 border-t border-black/10 pt-6">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#0E1612]/65">
+                Kırşehir İlçeleri &amp; Yakın İl Sayfaları
+              </p>
+              <Link
+                to="/bolgeler"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#15803D] hover:underline"
+              >
+                <span>Tüm Hizmet Bölgeleri</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {[...KIRSEHIR_DISTRICTS, ...SURROUNDING_PROVINCES.slice(0, 6)].map((r) => (
+                <Link
+                  key={r.slug}
+                  to={`/bolgeler/${r.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-[#F6F7F4] px-3.5 py-1.5 text-xs font-semibold text-[#0E1612]/80 transition-colors hover:border-[#16A34A] hover:bg-[#0A100D] hover:text-white"
+                >
+                  <span>{r.name} Nakliyat</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
