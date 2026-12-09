@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Phone, MapPin, Clock, ArrowUpRight } from "lucide-react";
 import { CONTACT, MEDIA, buildWhatsAppUrl } from "../data/siteData";
 import { KIRSEHIR_DISTRICTS, SURROUNDING_PROVINCES } from "../data/regionsData";
@@ -6,6 +6,15 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 import { InstagramIcon } from "./InstagramIcon";
 
 export function Footer() {
+  const location = useLocation();
+
+  const handleHomeLink = (e: React.MouseEvent) => {
+    if (location.pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }
+  };
+
   return (
     <>
       <footer className="relative overflow-hidden bg-[#0A100D] text-white pt-20 pb-28 md:pb-12 border-t border-white/10">
@@ -56,7 +65,7 @@ export function Footer() {
             <div className="md:col-span-5 space-y-5">
               <Link
                 to="/"
-                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                onClick={handleHomeLink}
                 aria-label="Kırşehir Deveci Nakliyat Ana Sayfa"
                 className="inline-block"
               >
@@ -188,7 +197,7 @@ export function Footer() {
               <div className="flex items-center gap-5">
                 <Link
                   to="/"
-                  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                  onClick={handleHomeLink}
                   className="hover:text-white transition-colors"
                 >
                   Ana Sayfa
@@ -224,7 +233,7 @@ export function Footer() {
       </footer>
 
       {/* Sticky Mobile Action Bar (always 1 tap away on phones) */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-[#0A100D]/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl transform-gpu md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-[#0A100D] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transform-gpu md:hidden">
         <div className="grid grid-cols-2 gap-2.5">
           <a
             href={CONTACT.phoneTel}

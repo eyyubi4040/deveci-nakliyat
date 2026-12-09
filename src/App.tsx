@@ -11,12 +11,12 @@ import { RegionsPage } from "./pages/RegionsPage";
 import { RegionDetailPage } from "./pages/RegionDetailPage";
 
 function ScrollToTop() {
-  const { pathname, hash, key } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
     if (!hash) {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     }
-  }, [pathname, hash, key]);
+  }, [pathname, hash]);
   return null;
 }
 
