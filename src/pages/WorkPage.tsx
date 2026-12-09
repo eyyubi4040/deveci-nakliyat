@@ -29,22 +29,26 @@ export function WorkPage() {
     <div className="bg-[#F6F7F4] pt-28 pb-20 sm:pt-36 sm:pb-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col gap-6 border-b border-black/10 pb-10 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
+        <div className="flex flex-col gap-6 border-b border-black/10 pb-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#15803D]">
               ÇALIŞMALARIMIZ
             </p>
-            <h1 className="mt-3 text-4xl font-extrabold tracking-[-0.03em] text-[#0E1612] sm:text-6xl">
+            <h1 className="mt-3 text-4xl font-extrabold tracking-[-0.03em] text-[#0E1612] sm:text-5xl">
               Gerçek araçlarımız, gerçek ambalaj kalitemiz.
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-[#0E1612]/70 sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-[#0E1612]/70">
               Kırşehir ve şehirler arası taşımalarımızdan çekilen kendi fotoğraf ve videolarımızı
               düzenli kategoriler altında inceleyebilirsiniz.
             </p>
           </div>
 
-          {/* Filter Pills */}
-          <div role="tablist" aria-label="Galeri filtresi" className="flex flex-wrap gap-2">
+          {/* Filter Pills — Always single horizontal row */}
+          <div
+            role="tablist"
+            aria-label="Galeri filtresi"
+            className="flex shrink-0 flex-nowrap items-center gap-2 overflow-x-auto pb-1 lg:pb-0"
+          >
             {FILTERS.map((item) => {
               const active = filter === item.id;
               return (
@@ -54,7 +58,7 @@ export function WorkPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(item.id)}
-                  className={`h-10 rounded-full px-4 text-sm font-semibold transition-colors cursor-pointer ${
+                  className={`h-10 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors cursor-pointer ${
                     active
                       ? "bg-[#0A100D] text-white"
                       : "border border-black/15 bg-white text-[#0E1612]/75 hover:border-black/35 hover:text-[#0E1612]"
