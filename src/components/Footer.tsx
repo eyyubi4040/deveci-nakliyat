@@ -12,7 +12,7 @@ export function Footer() {
         {/* Subtle emerald ambient glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[760px] -translate-x-1/2 rounded-full bg-[#16A34A]/15 blur-[140px]"
+          className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[480px] -translate-x-1/2 rounded-full bg-[#16A34A]/12 blur-3xl"
         />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -224,7 +224,7 @@ export function Footer() {
       </footer>
 
       {/* Sticky Mobile Action Bar (always 1 tap away on phones) */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-[#0A100D]/95 p-3 backdrop-blur-xl md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-[#0A100D]/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl transform-gpu md:hidden">
         <div className="grid grid-cols-2 gap-2.5">
           <a
             href={CONTACT.phoneTel}

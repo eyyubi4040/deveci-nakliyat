@@ -50,7 +50,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
+      <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 transform-gpu">
         <div
           className={`mx-auto flex h-16 sm:h-[70px] max-w-7xl items-center justify-between rounded-full border px-4 sm:px-6 transition-all duration-300 ${useDarkSurface
             ? "border-white/15 bg-[#0A100D]/65 text-white backdrop-blur-xl shadow-lg shadow-black/25"

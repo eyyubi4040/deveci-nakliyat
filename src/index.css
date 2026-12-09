@@ -19,6 +19,12 @@
     font-family: var(--font-sans);
     background-color: #F6F7F4;
     color: #0E1612;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    overscroll-behavior-y: none;
   }
 
   h1, h2, h3, h4 {

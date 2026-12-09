@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   Check,
   ChevronDown,
-  Phone,
   ShieldCheck,
   Sparkles,
   Star,
@@ -22,7 +21,7 @@ import {
   VIDEO_REELS,
   buildWhatsAppUrl,
 } from "../data/siteData";
-import { QuoteBar } from "../components/QuoteBar";
+import { HeroSection } from "../components/HeroSection";
 import { VideoReelCard } from "../components/VideoReelCard";
 import { LightboxDialog, type LightboxMedia } from "../components/LightboxDialog";
 import { WhatsAppIcon } from "../components/WhatsAppIcon";
@@ -64,42 +63,20 @@ const CRAFT_PHOTOS = [
   },
 ];
 
-const HERO_SLIDES = [
-  {
-    id: "kapali-kasa",
-    label: "Kapalı Kasa Filo",
-    src: MEDIA.heroWide,
-    alt: "Kırşehir Deveci Nakliyat evden eve, asansörlü ve şehirler arası kapalı kasa nakliye kamyonu",
-  },
-  {
-    id: "asansorlu",
-    label: "Dış Cephe Asansörlü",
-    src: MEDIA.heroElevatorWide,
-    alt: "Kırşehir Deveci Nakliyat dış cephe mobil asansörlü nakliyat aracı",
-  },
-];
+const HOME_FAQ_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
 
 export function HomePage() {
-  const [heroSlideIdx, setHeroSlideIdx] = useState(0);
-  const [readySecondSlide, setReadySecondSlide] = useState(false);
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [lightboxMedia, setLightboxMedia] = useState<LightboxMedia | null>(null);
-
-  useEffect(() => {
-    const preloadTimer = window.setTimeout(() => setReadySecondSlide(true), 1200);
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion) return () => window.clearTimeout(preloadTimer);
-
-    const timer = window.setInterval(() => {
-      setReadySecondSlide(true);
-      setHeroSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5500);
-    return () => {
-      window.clearTimeout(preloadTimer);
-      window.clearInterval(timer);
-    };
-  }, []);
 
   const activeService = SERVICES[activeServiceIdx];
 
@@ -110,173 +87,10 @@ export function HomePage() {
         description="Kırşehir Merkez, Kaman, Mucur, Çiçekdağı, Akpınar, Boztepe, Akçakent ve çevre illerde 3 kat patpat ambalajlı, dış cephe asansörlü, marangozlu ve sigortalı evden eve nakliyat. 0541 568 00 40."
         keywords="kırşehir evden eve nakliyat, kırşehir nakliyat, kırşehir asansörlü nakliyat, kaman nakliyat, mucur nakliyat, çiçekdağı nakliyat, akpınar nakliyat, boztepe nakliyat, akçakent nakliyat, nevşehir kırşehir nakliyat, ankara kırşehir nakliyat, deveci nakliyat"
         path="/"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: FAQS.map((faq) => ({
-            "@type": "Question",
-            name: faq.question,
-            acceptedAnswer: { "@type": "Answer", text: faq.answer },
-          })),
-        }}
+        jsonLd={HOME_FAQ_JSONLD}
       />
-      {/* =====================================================================
-          1. FULL-BLEED CINEMA HERO (Auto-crossfade: Kapalı Kasa <-> Mobil Asansörlü)
-         ===================================================================== */}
-      <section className="relative flex w-full flex-col justify-end overflow-hidden bg-[#0A100D] pt-20 pb-8 md:min-h-[100svh] md:pt-24 md:pb-10">
-        {/* MOBILE ONLY: Exact 16:9 edge-to-edge full-fit truck showcase (zero cropping on phones!) */}
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0A100D] md:hidden">
-          {HERO_SLIDES.map((slide, idx) => {
-            if (idx > 0 && !readySecondSlide) return null;
-            const isCurrent = idx === heroSlideIdx;
-            return (
-              <motion.img
-                key={`mobile-${slide.id}`}
-                src={slide.src}
-                alt={slide.alt}
-                fetchPriority={idx === 0 ? "high" : "low"}
-                decoding={idx === 0 ? "sync" : "async"}
-                width={1344}
-                height={756}
-                initial={false}
-                animate={{
-                  opacity: isCurrent ? 1 : 0,
-                }}
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-none absolute inset-0 h-full w-full object-contain bg-[#0A100D]"
-                aria-hidden={!isCurrent}
-              />
-            );
-          })}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0A100D] to-transparent"
-          />
-        </div>
 
-        {/* DESKTOP ONLY: Full-bleed wide-angle branded hero slides with smooth cinema crossfade */}
-        {HERO_SLIDES.map((slide, idx) => {
-          if (idx > 0 && !readySecondSlide) return null;
-          const isCurrent = idx === heroSlideIdx;
-          return (
-            <motion.img
-              key={`desktop-${slide.id}`}
-              src={slide.src}
-              alt={slide.alt}
-              fetchPriority={idx === 0 ? "high" : "low"}
-              decoding={idx === 0 ? "sync" : "async"}
-              width={1344}
-              height={756}
-              initial={false}
-              animate={{
-                opacity: isCurrent ? 1 : 0,
-                scale: isCurrent ? 1 : 1.03,
-              }}
-              transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-[center_42%] md:block"
-              aria-hidden={!isCurrent}
-            />
-          );
-        })}
-
-        {/* DESKTOP ONLY: Editorial Scrim Overlays */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 hidden h-32 bg-gradient-to-b from-[#0A100D]/75 via-[#0A100D]/30 to-transparent md:block"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[56%] bg-gradient-to-t from-[#0A100D] via-[#0A100D]/80 to-transparent md:block"
-        />
-
-        {/* Hero Foreground — Cleanly below truck on mobile, anchored over road on desktop */}
-        <div className="relative z-10 mx-auto mt-4 flex w-full max-w-7xl flex-col gap-5 px-4 sm:px-6 md:mt-0 md:gap-6 lg:px-8">
-          <div className="max-w-4xl space-y-3.5">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-black/55 px-4 py-1.5 text-xs font-semibold tracking-wide text-white/95 backdrop-blur-md"
-            >
-              <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
-              <span>KIRŞEHİR MERKEZ</span>
-              <span className="text-white/35">•</span>
-              <span>EVDEN EVE</span>
-              <span className="text-white/35">•</span>
-              <span>ASANSÖRLÜ</span>
-              <span className="text-white/35">•</span>
-              <span>OFİS</span>
-              <span className="text-white/35">•</span>
-              <span>81 İL</span>
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] sm:text-5xl lg:text-[4rem]"
-            >
-              Kırşehir&apos;den 81 İle,{" "}
-              <span className="text-[#22C55E]">Tek Çizik Olmadan.</span>
-            </motion.h1>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.16 }}
-              className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
-            >
-              <p className="max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base lg:text-lg">
-                3 kat patpat ambalaj, dış cephe mobil asansör ve marangozlu kurulumla evinizi ya da
-                ofisinizi söz verdiğimiz saatte, sabit fiyatla taşıyoruz.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-center">
-                <a
-                  href={CONTACT.phoneTel}
-                  className="inline-flex h-12 shrink-0 items-center justify-center gap-2.5 rounded-full border border-white/20 bg-black/50 px-5 text-sm font-bold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#0A100D]"
-                >
-                  <Phone className="h-4 w-4 text-[#22C55E]" />
-                  <span className="font-mono">{CONTACT.phoneDisplay}</span>
-                </a>
-
-                {/* Subtle hero slide switcher */}
-                <div
-                  role="tablist"
-                  aria-label="Hero görsel seçimi"
-                  className="inline-flex h-12 items-center gap-1 rounded-full border border-white/15 bg-black/45 p-1 backdrop-blur-md"
-                >
-                  {HERO_SLIDES.map((slide, idx) => {
-                    const active = idx === heroSlideIdx;
-                    return (
-                      <button
-                        key={slide.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => {
-                          setReadySecondSlide(true);
-                          setHeroSlideIdx(idx);
-                        }}
-                        className={`h-9 whitespace-nowrap rounded-full px-3.5 text-xs font-semibold transition-colors cursor-pointer ${
-                          active
-                            ? "bg-[#16A34A] text-white"
-                            : "text-white/75 hover:text-white"
-                        }`}
-                      >
-                        {slide.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Bottom-Anchored Architectural Quote Bar */}
-          <QuoteBar />
-        </div>
-      </section>
+      <HeroSection />
 
       {/* =====================================================================
           2. ARCHITECTURAL TRUST RIBBON
@@ -391,16 +205,17 @@ export function HomePage() {
                             ))}
                           </ul>
 
-                          {/* Mobile inline preview — exact natural aspect ratio, zero cropping */}
+                          {/* Mobile inline preview — fixed aspect ratio, zero layout shift */}
                           <div className="overflow-hidden rounded-2xl bg-[#0A100D] lg:hidden">
                             <img
                               src={service.image}
                               alt={service.imageAlt}
                               loading="lazy"
+                              decoding="async"
                               className={`w-full object-contain ${
                                 service.imageOrientation === "landscape"
                                   ? "aspect-[16/9]"
-                                  : "max-h-[420px]"
+                                  : "aspect-[3/4] max-h-[420px]"
                               }`}
                             />
                           </div>
@@ -577,33 +392,6 @@ export function HomePage() {
                 </div>
               </motion.button>
             ))}
-          </div>
-
-          {/* Dedicated SEO Regional Pages Strip: Kırşehir İlçeleri & Çevre İller */}
-          <div className="mt-8 border-t border-black/10 pt-6">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0E1612]/65">
-                Kırşehir İlçeleri &amp; Yakın İl Sayfaları
-              </p>
-              <Link
-                to="/bolgeler"
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#15803D] hover:underline"
-              >
-                <span>Tüm Hizmet Bölgeleri</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {[...KIRSEHIR_DISTRICTS, ...SURROUNDING_PROVINCES.slice(0, 6)].map((r) => (
-                <Link
-                  key={r.slug}
-                  to={`/bolgeler/${r.slug}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-[#F6F7F4] px-3.5 py-1.5 text-xs font-semibold text-[#0E1612]/80 transition-colors hover:border-[#16A34A] hover:bg-[#0A100D] hover:text-white"
-                >
-                  <span>{r.name} Nakliyat</span>
-                </Link>
-              ))}
-            </div>
           </div>
         </div>
       </section>
