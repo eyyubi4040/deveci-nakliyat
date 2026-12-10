@@ -134,9 +134,9 @@ export function HeroSection() {
             <span>81 İL</span>
           </div>
 
-          <h1 className="text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] sm:text-5xl lg:text-[4rem]">
-            Kırşehir&apos;den 81 İle,{" "}
-            <span className="text-[#22C55E]">Tek Çizik Olmadan.</span>
+          <h1 className="text-[1.75rem] font-extrabold leading-[1.12] tracking-[-0.025em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] sm:text-4xl lg:text-5xl xl:text-[3.25rem]">
+            <span className="block">Kırşehir&apos;den 81 ile, 81 ilden Kırşehir&apos;e</span>
+            <span className="block text-[#22C55E]">tek çizik olmadan profesyonel ekiple taşırız.</span>
           </h1>
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
