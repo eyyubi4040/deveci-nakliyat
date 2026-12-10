@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Phone } from "lucide-react";
 import { CONTACT, MEDIA } from "../data/siteData";
 import { HeroStats } from "./HeroStats";
@@ -32,6 +32,7 @@ const HERO_SLIDES = [
 ];
 
 export function HeroSection() {
+  const reduceMotion = useReducedMotion();
   const [heroSlideIdx, setHeroSlideIdx] = useState(0);
   const [readySecondSlide, setReadySecondSlide] = useState(false);
 
@@ -136,7 +137,36 @@ export function HeroSection() {
 
           <h1 className="text-[1.75rem] font-extrabold leading-[1.12] tracking-[-0.025em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] sm:text-4xl lg:text-5xl xl:text-[3.25rem]">
             <span className="block">Kırşehir&apos;den 81 ile, 81 ilden Kırşehir&apos;e</span>
-            <span className="block text-[#22C55E]">tek çizik olmadan profesyonel ekiple taşırız.</span>
+            <span className="block text-[#22C55E]">
+              tek çizik olmadan{" "}
+              <span className="relative inline-block align-baseline">
+                <motion.span
+                  initial={reduceMotion ? false : { opacity: 0, y: 14, scale: 0.94 }}
+                  animate={
+                    reduceMotion
+                      ? undefined
+                      : { opacity: 1, y: 0, scale: 1, backgroundPosition: ["0% 50%", "200% 50%"] }
+                  }
+                  transition={{
+                    opacity: { duration: 0.5, delay: 0.35 },
+                    y: { type: "spring", stiffness: 300, damping: 25, delay: 0.35 },
+                    scale: { type: "spring", stiffness: 300, damping: 25, delay: 0.35 },
+                    backgroundPosition: { duration: 3.2, ease: "linear", repeat: Infinity, delay: 0.9 },
+                  }}
+                  className="inline-block bg-gradient-to-r from-[#22C55E] via-[#D9F99D] to-[#22C55E] bg-[length:200%_100%] bg-clip-text text-[1.3em] font-black leading-none tracking-[-0.03em] text-transparent"
+                >
+                  profesyonel
+                </motion.span>
+                <motion.span
+                  aria-hidden="true"
+                  initial={reduceMotion ? false : { scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.8, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute inset-x-0 -bottom-1 h-[3px] origin-left rounded-full bg-gradient-to-r from-[#22C55E] to-[#86EFAC]"
+                />
+              </span>{" "}
+              ekiple taşırız.
+            </span>
           </h1>
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
