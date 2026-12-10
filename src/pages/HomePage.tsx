@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Check,
   ChevronDown,
+  Phone,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
@@ -33,6 +34,7 @@ const MARQUEE_ITEMS = [
   "EVDEN EVE NAKLİYAT",
   "İLDEN İLE 81 İL",
   "DIŞ CEPHE MOBİL ASANSÖR",
+  "ASANSÖR KİRALAMA",
   "OFİS & İŞYERİ TAŞIMA",
   "3 KAT PATPAT AMBALAJ",
   "MARANGOZLU SÖKÜM & KURULUM",
@@ -125,8 +127,8 @@ export function HomePage() {
     <div className="bg-[#F6F7F4] text-[#0E1612]">
       <SeoHead
         title="Kırşehir Deveci Nakliyat | Evden Eve, Asansörlü, Ofis ve İlden İle Taşımacılık"
-        description="Kırşehir Merkez, Kaman, Mucur, Çiçekdağı, Akpınar, Boztepe, Akçakent ve çevre illerde 3 kat patpat ambalajlı, dış cephe asansörlü, marangozlu ve sigortalı evden eve nakliyat. 0541 568 00 40."
-        keywords="kırşehir evden eve nakliyat, kırşehir nakliyat, kırşehir asansörlü nakliyat, kaman nakliyat, mucur nakliyat, çiçekdağı nakliyat, akpınar nakliyat, boztepe nakliyat, akçakent nakliyat, nevşehir kırşehir nakliyat, ankara kırşehir nakliyat, deveci nakliyat"
+        description="Kırşehir Merkez, Kaman, Mucur, Çiçekdağı, Akpınar, Boztepe, Akçakent ve çevre illerde 3 kat patpat ambalajlı, dış cephe asansörlü, marangozlu ve sigortalı evden eve nakliyat. Asansör kiralama hizmeti. 0541 568 00 40."
+        keywords="kırşehir evden eve nakliyat, kırşehir nakliyat, kırşehir asansörlü nakliyat, kırşehir asansör kiralama, kiralık asansör kırşehir, kaman nakliyat, mucur nakliyat, çiçekdağı nakliyat, akpınar nakliyat, boztepe nakliyat, akçakent nakliyat, nevşehir kırşehir nakliyat, ankara kırşehir nakliyat, deveci nakliyat"
         path="/"
         jsonLd={HOME_FAQ_JSONLD}
       />
@@ -501,6 +503,95 @@ export function HomePage() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* =====================================================================
+          4b. ASANSÖR KİRALAMA — stand-alone rental offer
+         ===================================================================== */}
+      <section
+        aria-labelledby="asansor-kiralama"
+        className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 sm:pb-28 lg:px-8"
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ type: "spring", stiffness: 120, damping: 22 }}
+          className="grid overflow-hidden rounded-[2rem] border border-black/10 bg-white shadow-xl shadow-black/5 lg:grid-cols-2"
+        >
+          <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-12">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#15803D]">
+              ASANSÖR KİRALAMA
+            </p>
+            <h2
+              id="asansor-kiralama"
+              className="mt-3 text-3xl font-extrabold leading-[1.1] tracking-[-0.02em] text-[#0E1612] sm:text-4xl"
+            >
+              Sadece asansör mi lazım?{" "}
+              <span className="text-[#15803D]">Kiralayın.</span>
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[#0E1612]/70">
+              Nakliye hizmeti almasanız bile dış cephe mobil asansörümüzü kiralayabilirsiniz.
+              Ağır ve hacimli eşyalarınızı merdiven ya da bina asansörü gerektirmeden balkondan
+              güvenle indirip çıkarın.
+            </p>
+
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {[
+                "Nakliye almadan, yalnızca asansör kiralama",
+                "Mobilya, beyaz eşya ve ağır eşyalar için",
+                "Yüksek katlarda merdiven sıkıntısı yok",
+                "Kat sayısına göre hızlı fiyat bilgisi",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm font-semibold text-[#0E1612]">
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#16A34A]/10 text-[#15803D]">
+                    <Check className="h-3.5 w-3.5" />
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                href={buildWhatsAppUrl(
+                  "Merhaba Deveci Nakliyat, asansör kiralamak istiyorum.\n• Kat sayısı: \n• Adres / ilçe: \n• Tarih ve süre: "
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center gap-2.5 rounded-full bg-[#16A34A] px-6 text-sm font-bold text-white shadow-lg shadow-[#16A34A]/25 transition-colors hover:bg-[#15803D]"
+              >
+                <WhatsAppIcon className="h-5 w-5" />
+                <span>Asansör Kirala</span>
+              </motion.a>
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                href={CONTACT.phoneTel}
+                className="inline-flex h-12 items-center gap-2.5 rounded-full border border-black/15 bg-white px-6 text-sm font-bold text-[#0E1612] transition-colors hover:bg-[#0E1612] hover:text-white"
+              >
+                <Phone className="h-4 w-4 text-[#16A34A]" />
+                <span className="font-mono">{CONTACT.phoneDisplay}</span>
+              </motion.a>
+            </div>
+          </div>
+
+          <div className="relative order-first h-[300px] overflow-hidden bg-[#0A100D] sm:h-[400px] lg:order-last lg:h-auto lg:min-h-[480px]">
+            <img
+              src={MEDIA.liftRedBuilding}
+              alt="Kiralık dış cephe mobil asansör apartman önünde çalışırken"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0A100D]/80 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+              <Sparkles className="h-3.5 w-3.5 text-[#22C55E]" />
+              Kiralık Asansör
+            </span>
+          </div>
+        </motion.div>
       </section>
 
       {/* =====================================================================

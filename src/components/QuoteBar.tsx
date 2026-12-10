@@ -7,6 +7,7 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 const SERVICE_TYPES = [
   "Evden Eve Nakliyat",
   "Asansörlü Taşıma",
+  "Asansör Kiralama",
   "İlden İle Taşıma",
   "Ofis / İşyeri Taşıma",
 ];

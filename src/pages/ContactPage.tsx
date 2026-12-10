@@ -16,6 +16,7 @@ const SERVICE_OPTIONS = [
   "Evden Eve Nakliyat",
   "İlden İle Taşımacılık",
   "Asansörlü Taşımacılık",
+  "Asansör Kiralama",
   "Ofis & İşyeri Taşımacılığı",
 ];
 
