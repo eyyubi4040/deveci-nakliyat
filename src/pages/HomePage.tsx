@@ -220,8 +220,8 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Real field reels — mobile: swipeable row, desktop: 4-up grid. Videos load only when played. */}
-          <div className="-mx-4 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:px-6 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+          {/* Real field reels — mobile: stacked one under another, tablet: 2-up, desktop: 4-up. Videos load only when played. */}
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {VIDEO_REELS.slice(0, 4).map((reel, idx) => (
               <motion.div
                 key={reel.id}
@@ -229,7 +229,7 @@ export function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="w-[74%] shrink-0 snap-center sm:w-[46%] md:w-auto"
+                className="mx-auto w-full max-w-[380px] sm:max-w-none"
               >
                 <VideoReelCard
                   reel={reel}
