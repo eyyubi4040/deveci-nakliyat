@@ -28,6 +28,27 @@ export function VideoReelCard({ reel, onExpand }: VideoReelCardProps) {
   const userPausedRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
+  // Start buffering a reel shortly BEFORE it scrolls into view, so tapping play is instant.
+  const [preload, setPreload] = useState<"none" | "auto">("none");
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } })
+      .connection;
+    if (conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType ?? "")) return;
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setPreload("auto");
+          near.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    near.observe(el);
+    return () => near.disconnect();
+  }, []);
 
   const play = () => {
     const video = videoRef.current;
@@ -142,7 +163,7 @@ export function VideoReelCard({ reel, onExpand }: VideoReelCardProps) {
         className="relative aspect-[9/16] w-full cursor-pointer overflow-hidden bg-[#0D1511]"
         onClick={togglePlay}
       >
-        {/* preload="none": nothing is downloaded until the reel is played, so the page stays light */}
+        {/* preload flips to "auto" just before the reel reaches the screen; far-away reels stay unloaded */}
         <video
           ref={videoRef}
           width={360}
@@ -152,7 +173,7 @@ export function VideoReelCard({ reel, onExpand }: VideoReelCardProps) {
           muted={isMuted}
           loop
           playsInline
-          preload="none"
+          preload={preload}
           onPlay={handlePlay}
           onPause={handlePause}
           className="h-full w-full object-cover"

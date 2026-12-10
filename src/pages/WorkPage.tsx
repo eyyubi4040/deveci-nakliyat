@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Film, Truck, PackageCheck, Expand, ArrowUpFromLine } from "lucide-react";
 import { GALLERY_PHOTOS, VIDEO_REELS } from "../data/siteData";
+import { useIdlePrefetch } from "../lib/useIdlePrefetch";
 import { VideoReelCard } from "../components/VideoReelCard";
 import { LightboxDialog, type LightboxMedia } from "../components/LightboxDialog";
 import { SeoHead } from "../components/SeoHead";
@@ -18,6 +19,7 @@ const FILTERS: { id: FilterType; label: string }[] = [
 
 export function WorkPage() {
   const [filter, setFilter] = useState<FilterType>("tumu");
+  useIdlePrefetch([...GALLERY_PHOTOS.map((p) => p.src), ...VIDEO_REELS.map((r) => r.poster)]);
   const [lightboxMedia, setLightboxMedia] = useState<LightboxMedia | null>(null);
 
   const showVideos = filter === "tumu" || filter === "videolar";
@@ -134,7 +136,7 @@ export function WorkPage() {
                   type="button"
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
+                  viewport={{ once: true, margin: "0px 0px 400px 0px" }}
                   transition={{ duration: 0.4, delay: (idx % 2) * 0.06 }}
                   onClick={() =>
                     setLightboxMedia({
@@ -194,7 +196,7 @@ export function WorkPage() {
                   type="button"
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
+                  viewport={{ once: true, margin: "0px 0px 400px 0px" }}
                   transition={{ duration: 0.4, delay: (idx % 3) * 0.05 }}
                   onClick={() =>
                     setLightboxMedia({
@@ -251,7 +253,7 @@ export function WorkPage() {
                   type="button"
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
+                  viewport={{ once: true, margin: "0px 0px 400px 0px" }}
                   transition={{ duration: 0.4, delay: (idx % 3) * 0.05 }}
                   onClick={() =>
                     setLightboxMedia({

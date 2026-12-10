@@ -21,6 +21,7 @@ import {
   VIDEO_REELS,
   buildWhatsAppUrl,
 } from "../data/siteData";
+import { useIdlePrefetch } from "../lib/useIdlePrefetch";
 import { HeroSection } from "../components/HeroSection";
 import { QuoteBar } from "../components/QuoteBar";
 import { VideoReelCard } from "../components/VideoReelCard";
@@ -120,6 +121,12 @@ export function HomePage() {
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [lightboxMedia, setLightboxMedia] = useState<LightboxMedia | null>(null);
+  useIdlePrefetch([
+    ...CRAFT_PHOTOS.map((p) => p.src),
+    ...LIFT_PHOTOS.map((p) => p.src),
+    ...VIDEO_REELS.slice(0, 4).map((r) => r.poster),
+    MEDIA.liftRedBuilding,
+  ]);
 
   const activeService = SERVICES[activeServiceIdx];
 
@@ -158,7 +165,7 @@ export function HomePage() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[48rem] max-w-full -translate-x-1/2 rounded-full bg-[#22C55E]/10 blur-3xl"
+          className="pointer-events-none absolute -top-32 left-1/2 hidden h-64 w-[48rem] max-w-full -translate-x-1/2 rounded-full bg-[#22C55E]/10 blur-3xl md:block"
         />
         <div className="relative mx-auto flex max-w-7xl flex-col gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
@@ -182,7 +189,7 @@ export function HomePage() {
       <section className="relative overflow-hidden border-b border-black/5 bg-white py-20 text-[#0E1612] sm:py-28">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-24 h-96 w-96 rounded-full bg-[#22C55E]/10 blur-[140px]"
+          className="pointer-events-none absolute right-0 top-24 hidden h-96 w-96 rounded-full bg-[#22C55E]/10 blur-[140px] md:block"
         />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -227,7 +234,7 @@ export function HomePage() {
                 key={reel.id}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
+                viewport={{ once: true, margin: "0px 0px 400px 0px" }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
                 className="mx-auto w-full max-w-[380px] sm:max-w-none"
               >
@@ -255,7 +262,7 @@ export function HomePage() {
                 type="button"
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
+                viewport={{ once: true, margin: "0px 0px 400px 0px" }}
                 transition={{ duration: 0.45, delay: idx * 0.06 }}
                 onClick={() =>
                   setLightboxMedia({
@@ -291,7 +298,7 @@ export function HomePage() {
                 type="button"
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
+                viewport={{ once: true, margin: "0px 0px 400px 0px" }}
                 transition={{ type: "spring", stiffness: 300, damping: 25, delay: idx * 0.06 }}
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
@@ -515,7 +522,7 @@ export function HomePage() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, margin: "0px 0px 400px 0px" }}
           transition={{ type: "spring", stiffness: 120, damping: 22 }}
           className="grid overflow-hidden rounded-[2rem] border border-black/10 bg-white shadow-xl shadow-black/5 lg:grid-cols-2"
         >
@@ -614,7 +621,7 @@ export function HomePage() {
               key={item.step}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
+              viewport={{ once: true, margin: "0px 0px 400px 0px" }}
               transition={{ duration: 0.45, delay: idx * 0.07 }}
               className="flex flex-col gap-3"
             >

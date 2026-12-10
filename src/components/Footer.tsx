@@ -21,7 +21,7 @@ export function Footer() {
         {/* Subtle emerald ambient glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[480px] -translate-x-1/2 rounded-full bg-[#16A34A]/12 blur-3xl"
+          className="pointer-events-none absolute -top-24 left-1/2 hidden h-64 w-[480px] -translate-x-1/2 rounded-full bg-[#16A34A]/12 blur-3xl md:block"
         />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

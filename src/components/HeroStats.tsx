@@ -52,7 +52,7 @@ export function HeroStats() {
       initial="hidden"
       animate="show"
       variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.2 } } }}
-      className="grid w-full grid-cols-2 overflow-hidden rounded-3xl border border-white/15 bg-[#0A100D]/75 shadow-2xl shadow-black/50 backdrop-blur-2xl lg:grid-cols-4"
+      className="grid w-full grid-cols-2 overflow-hidden rounded-3xl border border-white/15 bg-[#0A100D]/90 shadow-2xl shadow-black/50 md:bg-[#0A100D]/75 md:backdrop-blur-2xl lg:grid-cols-4"
       aria-label="Kırşehir Deveci Nakliyat rakamlarla"
     >
       {HERO_STATS.map((stat, idx) => {

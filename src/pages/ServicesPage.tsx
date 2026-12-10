@@ -83,7 +83,7 @@ export function ServicesPage() {
                 id={service.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
+                viewport={{ once: true, margin: "0px 0px 400px 0px" }}
                 transition={{ duration: 0.45, delay: idx * 0.05 }}
                 className="scroll-mt-28 overflow-hidden rounded-[2rem] border border-black/10 bg-white shadow-sm"
               >

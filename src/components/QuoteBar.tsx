@@ -105,7 +105,7 @@ export function QuoteBar() {
       onSubmit={handleSubmit}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
+      viewport={{ once: true, margin: "0px 0px 400px 0px" }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className="w-full rounded-3xl border border-black/10 bg-white p-3 sm:p-4 shadow-xl shadow-black/5"
       aria-label="Hızlı taşıma fiyat teklifi çubuğu"
