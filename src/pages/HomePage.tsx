@@ -83,6 +83,27 @@ const CRAFT_PHOTOS = [
   },
 ];
 
+const LIFT_PHOTOS = [
+  {
+    src: MEDIA.heroLiftReal,
+    title: "Dış Cephe Mobil Asansör Çalışırken",
+    caption: "Eşyalar merdivene değmeden balkondan doğrudan araç kasasına alınır.",
+    wide: true,
+  },
+  {
+    src: MEDIA.liftRedBuilding,
+    title: "Apartman Önünde Asansörlü Araç",
+    caption: "Merdiven kurulduktan sonra eşyalar balkondan doğrudan araç kasasına alınır.",
+    wide: false,
+  },
+  {
+    src: MEDIA.liftWhiteCab,
+    title: "Dengeli Ayaklı Mobil Asansör",
+    caption: "Ayaklar zemine sabitlenir, platform yükle birlikte güvenle yükselir.",
+    wide: false,
+  },
+];
+
 const HOME_FAQ_JSONLD = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -197,16 +218,16 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* 3 Staggered Real Vertical Video Reels */}
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
-            {VIDEO_REELS.slice(0, 3).map((reel, idx) => (
+          {/* Real field reels — mobile: swipeable row, desktop: 4-up grid. Videos load only when played. */}
+          <div className="-mx-4 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:px-6 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+            {VIDEO_REELS.slice(0, 4).map((reel, idx) => (
               <motion.div
                 key={reel.id}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className={idx === 1 ? "md:-translate-y-6" : ""}
+                className="w-[74%] shrink-0 snap-center sm:w-[46%] md:w-auto"
               >
                 <VideoReelCard
                   reel={reel}
@@ -248,6 +269,47 @@ export function HomePage() {
                   src={photo.src}
                   alt={photo.title}
                   loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4">
+                  <p className="text-sm font-bold text-white">{photo.title}</p>
+                </div>
+              </motion.button>
+            ))}
+          </div>
+
+          {/* Real exterior-lift trucks */}
+          <p className="mt-14 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#15803D]">
+            ASANSÖRLÜ ARAÇLARIMIZ
+          </p>
+          <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {LIFT_PHOTOS.map((photo, idx) => (
+              <motion.button
+                key={photo.title}
+                type="button"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ type: "spring", stiffness: 300, damping: 25, delay: idx * 0.06 }}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() =>
+                  setLightboxMedia({
+                    type: "image",
+                    src: photo.src,
+                    title: photo.title,
+                    caption: photo.caption,
+                  })
+                }
+                className={`group relative h-[280px] overflow-hidden rounded-2xl border border-black/10 bg-[#E9ECE6] text-left shadow-lg shadow-black/10 transition-shadow hover:shadow-xl hover:shadow-black/15 cursor-pointer sm:h-[340px] lg:h-[380px] ${
+                  photo.wide ? "col-span-2" : ""
+                }`}
+              >
+                <img
+                  src={photo.src}
+                  alt={`${photo.title} — Kırşehir Deveci Nakliyat`}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4">

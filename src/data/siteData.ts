@@ -6,10 +6,12 @@ export const MEDIA = {
   logoDark: `${GCS_OPT}/logo-dark.webp`,
   kwdLogo: `${GCS_OPT}/kwd-logo.webp`,
   heroFleetFrontWide: `${GCS_OPT}/hero-fleet-front-wide.webp`,
-  heroTirLiftWide: `${GCS_OPT}/hero-tir-lift-wide.webp`,
+  heroLiftReal: `${GCS_OPT}/hero-lift-real-wide.webp`,
+  liftRedBuilding: `${GCS_OPT}/lift-red-building.webp`,
+  liftWhiteCab: `${GCS_OPT}/lift-white-cab.webp`,
+  liftGreenYard: `${GCS_OPT}/lift-green-yard.webp`,
   heroTirWide: `${GCS_OPT}/hero-tir-wide.webp`,
   heroWide: `${GCS_OPT}/hero-truck-wide.webp`,
-  heroElevatorWide: `${GCS_OPT}/hero-elevator-wide.webp`,
   fleetHero: `${GCS_OPT}/fleet-hero.webp`,
   fleetClean: `${GCS_OPT}/fleet-clean.webp`,
   fleetRear: `${GCS_OPT}/fleet-rear-40.webp`,
@@ -41,6 +43,14 @@ export const MEDIA = {
   videoWrapping: `${GCS_BASE}/video-wrapping-action.mp4`,
   videoSalon: `${GCS_BASE}/video-salon-ready.mp4`,
   videoRoom: `${GCS_BASE}/video-room-tour.mp4`,
+  videoSofaCabinet: `${GCS_BASE}/video-sofa-cabinet.mp4`,
+  videoSofaCabinetPoster: `${GCS_OPT}/video-sofa-cabinet-cover.webp`,
+  videoFridge: `${GCS_BASE}/video-fridge.mp4`,
+  videoFridgePoster: `${GCS_OPT}/video-fridge-cover.webp`,
+  videoConsole: `${GCS_BASE}/video-console.mp4`,
+  videoConsolePoster: `${GCS_OPT}/video-console-cover.webp`,
+  videoBigPieces: `${GCS_BASE}/video-big-pieces.mp4`,
+  videoBigPiecesPoster: `${GCS_OPT}/video-big-pieces-cover.webp`,
 } as const;
 
 export const CONTACT = {
@@ -138,8 +148,8 @@ export const SERVICES: ServiceItem[] = [
       "Taşıma süresini yarıya indiren hızlı operasyon",
       "Site ve apartman yönetimleriyle tam uyum",
     ],
-    image: MEDIA.heroElevatorWide,
-    imageAlt: "Kırşehir Deveci Nakliyat dış cephe mobil asansörlü evden eve nakliye aracı",
+    image: MEDIA.heroLiftReal,
+    imageAlt: "Deveci Nakliyat dış cephe mobil asansörlü araç apartman cephesinde eşya taşırken",
     imageOrientation: "landscape",
     badge: "Yüksek Kat Çözümü",
   },
@@ -174,6 +184,38 @@ export interface VideoReelItem {
 }
 
 export const VIDEO_REELS: VideoReelItem[] = [
+  {
+    id: "sofa-cabinet",
+    title: "Koltuk & Dolap Paketleme",
+    subtitle: "Koltuk takımı ve dolap adım adım, üç kat koruma ile sarılır.",
+    tag: "Canlı Paketleme",
+    src: MEDIA.videoSofaCabinet,
+    poster: MEDIA.videoSofaCabinetPoster,
+  },
+  {
+    id: "fridge",
+    title: "Buzdolabı Sarma",
+    subtitle: "Beyaz eşya önce streç, sonra patpatla darbeye karşı korunur.",
+    tag: "Beyaz Eşya",
+    src: MEDIA.videoFridge,
+    poster: MEDIA.videoFridgePoster,
+  },
+  {
+    id: "console",
+    title: "Konsol & Vitrin Paketleme",
+    subtitle: "Cam ve ahşap yüzeyler köşe korumalı şekilde profesyonel ekip tarafından sarılır.",
+    tag: "Profesyonel Ekip",
+    src: MEDIA.videoConsole,
+    poster: MEDIA.videoConsolePoster,
+  },
+  {
+    id: "big-pieces",
+    title: "Büyük Parça Sarımı",
+    subtitle: "Gardrop ve büyük mobilyalar kırmızı streçle komple kaplıp numaralanır.",
+    tag: "Evden Eve",
+    src: MEDIA.videoBigPieces,
+    poster: MEDIA.videoBigPiecesPoster,
+  },
   {
     id: "wrapping-action",
     title: "Yerinde 3 Kat Ambalaj",
@@ -211,7 +253,7 @@ export const VIDEO_REELS: VideoReelItem[] = [
 export interface GalleryItem {
   id: string;
   title: string;
-  category: "arac" | "paketleme";
+  category: "arac" | "paketleme" | "asansor";
   categoryLabel: string;
   src: string;
   aspect: "landscape" | "portrait";
@@ -231,13 +273,13 @@ export const GALLERY_PHOTOS: GalleryItem[] = [
     caption: "Kırşehir merkez çıkışlı, 81 ile doğrudan sefer yapan kapalı çelik kasa aracımız.",
   },
   {
-    id: "hero-elevator",
-    title: "Dış Cephe Mobil Asansörlü Araç",
+    id: "lift-street-work",
+    title: "Dış Cephe Mobil Asansör Çalışırken",
     category: "arac",
     categoryLabel: "Araç Filomuz",
-    src: MEDIA.heroElevatorWide,
+    src: MEDIA.heroLiftReal,
     aspect: "landscape",
-    caption: "Yüksek katlarda eşyaları merdivene değmeden güvenle indiren mobil asansör sistemimiz.",
+    caption: "Yüksek katlarda eşyaları merdivene değmeden balkondan indiren mobil asansörümüz.",
   },
   {
     id: "fleet-hero",
@@ -256,6 +298,35 @@ export const GALLERY_PHOTOS: GalleryItem[] = [
     src: MEDIA.fleetClean,
     aspect: "landscape",
     caption: "Yağmur, toz ve yol sarsıntısına karşı tam korumalı kapalı kasa donanımı.",
+  },
+
+  // Real exterior lift trucks (portrait cards)
+  {
+    id: "lift-red-building",
+    title: "Apartman Önünde Asansörlü Araç",
+    category: "asansor",
+    categoryLabel: "Asansörlü Araçlarımız",
+    src: MEDIA.liftRedBuilding,
+    aspect: "portrait",
+    caption: "Merdiven kurulduktan sonra eşyalar balkondan doğrudan araç kasasına alınır.",
+  },
+  {
+    id: "lift-white-cab",
+    title: "Dengeli Ayaklı Mobil Asansör",
+    category: "asansor",
+    categoryLabel: "Asansörlü Araçlarımız",
+    src: MEDIA.liftWhiteCab,
+    aspect: "portrait",
+    caption: "Ayaklar zemine sabitlenir, platform yükle birlikte güvenle yükselir.",
+  },
+  {
+    id: "lift-green-yard",
+    title: "Uzun Erişimli Asansör Kolu",
+    category: "asansor",
+    categoryLabel: "Asansörlü Araçlarımız",
+    src: MEDIA.liftGreenYard,
+    aspect: "portrait",
+    caption: "Uzun kollu mobil asansör ile yüksek katlara hızlı ve güvenli erişim.",
   },
 
   // 6 balanced 3:4 portrait packing & loading cards (3x2 grid)

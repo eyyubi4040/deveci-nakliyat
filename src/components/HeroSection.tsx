@@ -12,10 +12,10 @@ const HERO_SLIDES = [
     alt: "Kırşehir Deveci Nakliyat logolu TIR, büyük kamyon ve küçük kamyondan oluşan özmal nakliye filosu",
   },
   {
-    id: "tir-asansor",
-    label: "Yükleme",
-    src: MEDIA.heroTirLiftWide,
-    alt: "Kırşehir Deveci Nakliyat logolu TIR ve dış cephe mobil asansör ile apartmandan eşya yüklemesi",
+    id: "asansor",
+    label: "Asansörlü",
+    src: MEDIA.heroLiftReal,
+    alt: "Deveci Nakliyat dış cephe mobil asansörlü araç apartman cephesinde balkondan eşya taşırken",
   },
   {
     id: "tir",
